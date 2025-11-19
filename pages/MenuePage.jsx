@@ -143,21 +143,19 @@ const getFilteredProductsByButton = (e) => {
       </Head> */}
 
       <nav
-        className={`navbar navbar-expand ${
-          darkMode ? "navbar-dark" : ""
-        } sticky-top shadow-sm`}
+        className={`sticky top-0 shadow-sm`}
         style={{
-          // background:  
+          // background:
             //  "linear-gradient(135deg, #252018 0%, #3d3128 100%)"
- 
+
           padding: "12px 0",
         }}
       >
-        <div className="container py-1">
-          <a className="navbar-brand d-flex align-items-center" href="#">
- 
+        <div className="max-w-7xl mx-auto px-4 py-1">
+          <a className="flex items-center" href="#">
+
             <span
-              className="fw-bold"
+              className="font-bold"
               style={{
                 background: "linear-gradient(45deg, #b87333, #8c5425)",
                 WebkitBackgroundClip: "text",
@@ -170,13 +168,13 @@ const getFilteredProductsByButton = (e) => {
             </span>
           </a>
 
-          <div className="ms-auto d-flex align-items-center gap-2">
+          <div className="ml-auto flex items-center gap-2">
 
 
             {/* Language Selector */}
-            <div className="position-relative">
+            <div className="relative">
               <button
-                className="language-selector btn btn-sm d-flex align-items-center gap-2"
+                className="language-selector flex items-center gap-2"
                 style={{
                   backgroundColor: 
                     "#f44336",
@@ -200,20 +198,20 @@ const getFilteredProductsByButton = (e) => {
                   {getCurrentLanguage()?.flag}
                 </span>
                 <span
-                  className="d-none d-md-inline"
+                  className="hidden md:inline"
                   style={{ fontWeight: "500" }}
                 >
                   {getCurrentLanguage()?.name}
                 </span>
                 <i
-                  className="fas fa-chevron-down ms-1"
+                  className="fas fa-chevron-down ml-1"
                   style={{ fontSize: "0.7rem" }}
                 ></i>
               </button>
 
               {showLanguageDropdown && (
                 <div
-                  className="language-dropdown position-absolute mt-2 shadow-lg rounded-3 z-1 custom-dropdown"
+                  className="language-dropdown absolute mt-2 shadow-lg rounded-xl z-10 custom-dropdown"
                   style={{
                     minWidth: "220px",
                     [language === "ar" ? "left" : "right"]: 0,
@@ -228,7 +226,7 @@ const getFilteredProductsByButton = (e) => {
                   {languages.map((lang) => (
                     <div
                       key={lang.code}
-                      className={`dropdown-item-custom d-flex align-items-center gap-2 mb-1 ${
+                      className={`dropdown-item-custom flex items-center gap-2 mb-1 ${
                         language === lang.code ? "active" : ""
                       }`}
                       onClick={() => {
@@ -255,9 +253,9 @@ const getFilteredProductsByButton = (e) => {
             </div>
 
             {/* Currency Selector */}
-        <div className="position-relative">
+        <div className="relative">
               <Link
-                className="currency-selector btn btn-sm d-flex align-items-center gap-2"
+                className="currency-selector flex items-center gap-2"
                 style={{
                   backgroundColor: "#f44336",
                   border:  "1px solid rgba(255, 255, 255, 0.2)",
@@ -282,7 +280,7 @@ const getFilteredProductsByButton = (e) => {
 
             {/* Dark Mode Toggle */}
             <button
-              className="btn btn-sm rounded-circle d-flex align-items-center justify-content-center"
+              className="rounded-full flex items-center justify-center"
               onClick={()=>{
 
               }}
@@ -303,7 +301,7 @@ const getFilteredProductsByButton = (e) => {
       </nav>
 
       <main className="main-content">
-        <div className="container py-5">
+        <div className="max-w-7xl mx-auto px-4 py-5">
           <div className="search-container mb-4">
             <div className="search-wrapper" role="search">
               <i className="fas fa-search search-icon"></i>
@@ -385,7 +383,7 @@ const getFilteredProductsByButton = (e) => {
             </div>
             
             <div className="reviews-modal-content">
-              <div className= "d-flex  button-modal">
+              <div className= "flex  button-modal">
             <button onClick={
             ()=>  getFilteredProductsByButton("suggest")
             }>

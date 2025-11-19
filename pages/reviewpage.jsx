@@ -183,9 +183,7 @@ formData.atmosphere,
   return (
     <div className="review-page" dir={language === 'ar' ? 'rtl' : 'ltr'} style={{padding:0}}>
       <nav
-        className={`navbar navbar-expand ${
-          darkMode ? "navbar-dark" : "navbar-light"
-        } sticky-top shadow-sm`}
+        className={`flex items-center sticky top-0 shadow-sm z-50`}
         style={{
           background: darkMode
             ? "linear-gradient(135deg, #252018 0%, #3d3128 100%)"
@@ -193,8 +191,8 @@ formData.atmosphere,
           padding: "12px 0",
         }}
       >
-        <div className="container py-1">
-          <a className="navbar-brand d-flex align-items-center" href="#">
+        <div className="max-w-7xl mx-auto px-4 py-1 w-full">
+          <a className="navbar-brand flex items-center" href="#">
             <i
               className="fas fa-utensils me-2"
               style={{
@@ -203,7 +201,7 @@ formData.atmosphere,
               }}
             ></i>
             <span
-              className="fw-bold"
+              className="font-bold"
               style={{
                 background: "linear-gradient(45deg, #b87333, #8c5425)",
                 WebkitBackgroundClip: "text",
@@ -216,13 +214,13 @@ formData.atmosphere,
             </span>
           </a>
 
-          <div className="ms-auto d-flex align-items-center gap-2">
+          <div className="ms-auto flex items-center gap-2">
 
 
             {/* Language Selector */}
-            <div className="position-relative">
+            <div className="relative">
               <button
-                className="language-selector btn btn-sm d-flex align-items-center gap-2"
+                className="language-selector inline-flex items-center gap-2 py-1 px-3 text-sm"
                 style={{
                   backgroundColor: darkMode
                     ? "rgba(255, 255, 255, 0.1)"
@@ -240,14 +238,14 @@ formData.atmosphere,
                 onClick={(e) => {
                   e.stopPropagation();
                   setShowLanguageDropdown(!showLanguageDropdown);
-               
+
                 }}
               >
                 <span style={{ fontSize: "1.2rem" }}>
                   {getCurrentLanguage()?.flag}
                 </span>
                 <span
-                  className="d-none d-md-inline"
+                  className="hidden md:inline"
                   style={{ fontWeight: "500" }}
                 >
                   {getCurrentLanguage()?.name}
@@ -260,7 +258,7 @@ formData.atmosphere,
 
               {showLanguageDropdown && (
                 <div
-                  className="language-dropdown position-absolute mt-2 shadow-lg rounded-3 z-1 custom-dropdown"
+                  className="language-dropdown absolute mt-2 shadow-lg rounded-3xl z-10 custom-dropdown"
                   style={{
                     minWidth: "220px",
                     [language === "ar" ? "left" : "right"]: 0,
@@ -275,7 +273,7 @@ formData.atmosphere,
                   {languages.map((lang) => (
                     <div
                       key={lang.code}
-                      className={`dropdown-item-custom d-flex align-items-center gap-2 mb-1 ${
+                      className={`dropdown-item-custom flex items-center gap-2 mb-1 ${
                         language === lang.code ? "active" : ""
                       }`}
                       onClick={() => {
@@ -302,10 +300,10 @@ formData.atmosphere,
               )}
             </div>
 
-          
-            <div className="position-relative">
+
+            <div className="relative">
               <Link
-                className="currency-selector btn btn-sm d-flex align-items-center gap-2"
+                className="currency-selector inline-flex items-center gap-2 py-1 px-3 text-sm"
                 style={{
                   backgroundColor: darkMode
                     ? "rgba(255, 255, 255, 0.1)"
@@ -321,17 +319,17 @@ formData.atmosphere,
                   height: "40px",
                 }}
                  href = "/menuepage"
-              
+
               >
            {t("menu")}
               </Link>
 
- 
+
             </div>
 
             {/* View Reviews Button */}
             <button
-              className="btn btn-sm d-flex align-items-center gap-2"
+              className="inline-flex items-center gap-2 py-1 px-3 text-sm"
               onClick={loadReviews}
               style={{
                 backgroundColor: darkMode
@@ -349,14 +347,14 @@ formData.atmosphere,
               }}
             >
               <i className="fas fa-list"></i>
-              <span className="d-none d-md-inline">
+              <span className="hidden md:inline">
                 {language === 'ar' ? 'عرض التقييمات' : 'View Reviews'}
               </span>
             </button>
 
             {/* Dark Mode Toggle */}
             <button
-              className="btn btn-sm rounded-circle d-flex align-items-center justify-content-center"
+              className="inline-flex items-center justify-center rounded-full py-1 px-3"
               onClick={toggleDarkMode}
               style={{
                 width: "38px",

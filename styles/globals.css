@@ -1,4 +1,6 @@
 /* styles/globals.css */
+@import "tailwindcss";
+
 @font-face {
   font-family: "Bahijat";
   src: url("/public/font/Bahij_TheSansArabic-Black.ttf") format("woff2");

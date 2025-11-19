@@ -82,8 +82,8 @@ const dispatch=useDispatch()
   return (
     <div className="menu-item-card">
       <div
-        className={`card h-100 border-0 shadow-hover ${
-          darkMode ? "bg-dark text-light" : ""
+        className={`rounded-lg h-full border-0 shadow-hover transition-shadow ${
+          darkMode ? "bg-dark text-light" : "bg-white"
         }`}
       >
         <div className="card-img-container" data-category={item.category}>
@@ -115,15 +115,15 @@ const dispatch=useDispatch()
             >
               <i
                 className={`fa-heart ${
-                  isFavorite ? "fas text-danger  " : "far"
+                  isFavorite ? "fas text-danger" : "far"
                 }`}
               ></i>
             </button>
           </div>
         </div>
 
-        <div className="card-body d-flex flex-column">
-          <div className="d-flex justify-content-between align-items-start mb-2">
+        <div className="flex flex-col p-4">
+          <div className="flex justify-between items-start mb-2">
             <h5 className="item-title">
               {language == "ar" ? item.namear : item.name}
             </h5>

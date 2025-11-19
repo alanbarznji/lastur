@@ -1,16 +1,11 @@
 // pages/_app.js
 import Head from "next/head";
-import { useEffect } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
 import "../styles/globals.css";
 import "../styles/customStyles.css";
 import { Provider } from "react-redux";
 import store from "@/Redux/store";
- 
+
 function MyApp({ Component, pageProps }) {
-  useEffect(() => {
-    import("bootstrap/dist/js/bootstrap.bundle.min.js");
-  }, []);
 
   const defaultTitle = "urcaffe";
 

@@ -571,9 +571,9 @@ const allReviews=useSelector(state=>state.Review.Review)
                         <div className="review-number">
                           {false ? `تقييم #${review.length - index}` : `Review #${review.length - index}`}
                         </div>
-                      <div className=' p-5'>
-                       
-                        </div>                    
+                      <div className='p-5'>
+
+                        </div>
                        <button className="btn-delete" onClick={() =>{
                         console.log(reviews.id);
                          handleDeleteReview(reviews.id)

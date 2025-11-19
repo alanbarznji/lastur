@@ -9,14 +9,12 @@ export default function MenuLogin() {
   const [remember, setRemember] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
 
-  
-  const dispatch=useDispatch()
-  const handleSubmit =async (e) => {
+  const dispatch = useDispatch();
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setShowSuccess(true);
-    await dispatch(LoginAction(email,password))
+    await dispatch(LoginAction(email, password));
     setShowSuccess(false);
- 
   };
 
   const handleGuestLogin = () => {
@@ -28,243 +26,132 @@ export default function MenuLogin() {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.loginBox}>
+    <div className="min-h-screen bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center p-5 font-['Segoe_UI',_Tahoma,_Geneva,_Verdana,_sans-serif]">
+      <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl p-10 animate-slideIn">
         {/* Logo Section */}
-        <div style={styles.logo}>
-          <h1 style={styles.logoTitle}>🍽️ MenuHub</h1>
-          <p style={styles.logoSubtitle}>Access your digital menu</p>
+        <div className="text-center mb-8">
+          <h1 className="text-4xl font-bold text-indigo-500 mb-2">🍽️ MenuHub</h1>
+          <p className="text-sm text-gray-600">Access your digital menu</p>
         </div>
 
         {/* Success Message */}
         {showSuccess && (
-          <div style={styles.successMessage}>
+          <div className="bg-green-500 text-white p-3 rounded-lg mb-6 text-center animate-fadeIn">
             Login successful! Redirecting...
           </div>
         )}
 
         {/* Login Area */}
-        <div style={styles.formContainer}>
+        <div className="mb-8">
           {/* Email Input */}
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Email or Username</label>
-            <div style={styles.inputWrapper}>
-              <Mail style={styles.icon} size={20} />
+          <div className="mb-6">
+            <label className="block text-gray-800 font-semibold mb-2 text-sm">
+              Email or Username
+            </label>
+            <div className="relative">
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
               <input
                 type="text"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email or username"
-                style={styles.input}
+                className="w-full pl-12 pr-3.5 py-3.5 border-2 border-gray-200 rounded-xl text-base focus:outline-none transition-all duration-300 focus:border-indigo-500"
               />
             </div>
           </div>
 
           {/* Password Input */}
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Password</label>
-            <div style={styles.inputWrapper}>
-              <Lock style={styles.icon} size={20} />
+          <div className="mb-6">
+            <label className="block text-gray-800 font-semibold mb-2 text-sm">
+              Password
+            </label>
+            <div className="relative">
+              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                style={styles.input}
+                className="w-full pl-12 pr-3.5 py-3.5 border-2 border-gray-200 rounded-xl text-base focus:outline-none transition-all duration-300 focus:border-indigo-500"
               />
             </div>
           </div>
 
           {/* Remember Me & Forgot Password */}
-          <div style={styles.optionsRow}>
-            <label style={styles.checkboxLabel}>
+          <div className="flex flex-wrap justify-between items-center gap-3 mb-6 text-sm">
+            <label className="flex items-center cursor-pointer">
               <input
                 type="checkbox"
                 checked={remember}
                 onChange={(e) => setRemember(e.target.checked)}
-                style={styles.checkbox}
+                className="w-4.5 h-4.5 cursor-pointer mr-2"
               />
-              <span style={styles.rememberText}>Remember me</span>
+              <span className="text-gray-800">Remember me</span>
             </label>
             <button
               type="button"
               onClick={handleForgotPassword}
-              style={styles.forgotButton}
+              className="font-semibold text-indigo-500 cursor-pointer hover:underline"
             >
               Forgot password?
             </button>
           </div>
 
           {/* Login Button */}
-          <button onClick={handleSubmit} style={styles.loginButton}>
+          <button
+            onClick={handleSubmit}
+            className="w-full py-4 bg-gradient-to-br from-indigo-500 to-purple-600 text-white font-semibold rounded-xl text-base cursor-pointer transition-all duration-300 hover:shadow-lg"
+          >
             Login
           </button>
         </div>
 
         {/* Divider */}
-        <div style={styles.divider}>
-          <div style={styles.dividerLine}></div>
-          <span style={styles.dividerText}>OR</span>
-          <div style={styles.dividerLine}></div>
+        <div className="flex items-center gap-3 my-8">
+          <div className="flex-1 h-px bg-gray-200"></div>
+          <span className="text-gray-400 text-sm">OR</span>
+          <div className="flex-1 h-px bg-gray-200"></div>
         </div>
 
         {/* Guest Button */}
-        <button onClick={handleGuestLogin} style={styles.guestButton}>
-          <User size={20} style={{marginRight: '8px'}} />
+        <button
+          onClick={handleGuestLogin}
+          className="w-full py-4 bg-white text-indigo-500 border-2 border-indigo-500 font-semibold rounded-xl text-base cursor-pointer transition-all duration-300 hover:bg-indigo-50 flex items-center justify-center gap-2"
+        >
+          <User size={20} />
           Continue as Guest
         </button>
       </div>
+
+      <style jsx>{`
+        @keyframes slideIn {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        .animate-slideIn {
+          animation: slideIn 0.5s ease-out;
+        }
+
+        .animate-fadeIn {
+          animation: fadeIn 0.3s ease-in;
+        }
+      `}</style>
     </div>
   );
 }
-
-const styles = {
-  container: {
-    minHeight: '100vh',
-    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: '20px',
-    fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
-  },
-  loginBox: {
-    width: '100%',
-    maxWidth: '420px',
-    background: 'white',
-    borderRadius: '24px',
-    boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3)',
-    padding: '40px 32px',
-    animation: 'slideIn 0.5s ease-out'
-  },
-  logo: {
-    textAlign: 'center',
-    marginBottom: '32px'
-  },
-  logoTitle: {
-    fontSize: '36px',
-    fontWeight: 'bold',
-    color: '#667eea',
-    marginBottom: '8px'
-  },
-  logoSubtitle: {
-    fontSize: '14px',
-    color: '#666'
-  },
-  successMessage: {
-    background: '#4caf50',
-    color: 'white',
-    padding: '12px',
-    borderRadius: '10px',
-    marginBottom: '24px',
-    textAlign: 'center',
-    animation: 'fadeIn 0.3s ease-in'
-  },
-  formContainer: {
-    marginBottom: '32px'
-  },
-  formGroup: {
-    marginBottom: '24px'
-  },
-  label: {
-    display: 'block',
-    color: '#333',
-    fontWeight: '600',
-    marginBottom: '8px',
-    fontSize: '14px'
-  },
-  inputWrapper: {
-    position: 'relative'
-  },
-  icon: {
-    position: 'absolute',
-    left: '14px',
-    top: '50%',
-    transform: 'translateY(-50%)',
-    color: '#999'
-  },
-  input: {
-    width: '100%',
-    padding: '14px 14px 14px 48px',
-    border: '2px solid #e0e0e0',
-    borderRadius: '12px',
-    fontSize: '16px',
-    outline: 'none',
-    transition: 'all 0.3s ease',
-    boxSizing: 'border-box'
-  },
-  optionsRow: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: '24px',
-    fontSize: '14px',
-    flexWrap: 'wrap',
-    gap: '12px'
-  },
-  checkboxLabel: {
-    display: 'flex',
-    alignItems: 'center',
-    cursor: 'pointer'
-  },
-  checkbox: {
-    width: '18px',
-    height: '18px',
-    cursor: 'pointer',
-    marginRight: '8px'
-  },
-  rememberText: {
-    color: '#333'
-  },
-  forgotButton: {
-    background: 'none',
-    border: 'none',
-    color: '#667eea',
-    fontWeight: '600',
-    cursor: 'pointer',
-    fontSize: '14px',
-    padding: '0'
-  },
-  loginButton: {
-    width: '100%',
-    padding: '16px',
-    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    color: 'white',
-    border: 'none',
-    borderRadius: '12px',
-    fontSize: '16px',
-    fontWeight: '600',
-    cursor: 'pointer',
-    transition: 'all 0.3s ease'
-  },
-  divider: {
-    display: 'flex',
-    alignItems: 'center',
-    margin: '32px 0',
-    gap: '12px'
-  },
-  dividerLine: {
-    flex: 1,
-    height: '1px',
-    background: '#e0e0e0'
-  },
-  dividerText: {
-    color: '#999',
-    fontSize: '14px'
-  },
-  guestButton: {
-    width: '100%',
-    padding: '16px',
-    background: 'white',
-    color: '#667eea',
-    border: '2px solid #667eea',
-    borderRadius: '12px',
-    fontSize: '16px',
-    fontWeight: '600',
-    cursor: 'pointer',
-    transition: 'all 0.3s ease',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center'
-  }
-};

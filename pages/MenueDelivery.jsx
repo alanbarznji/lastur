@@ -302,9 +302,7 @@ export default function MenueDelivery() {
       </Head> */}
 
       <nav
-        className={`navbar navbar-expand ${
-          darkMode ? "navbar-dark" : "navbar-light"
-        } sticky-top shadow-sm`}
+        className={`sticky top-0 shadow-sm flex flex-wrap items-center z-50`}
         style={{
           background: darkMode
             ? "linear-gradient(135deg, #252018 0%, #3d3128 100%)"
@@ -312,8 +310,8 @@ export default function MenueDelivery() {
           padding: "12px 0",
         }}
       >
-        <div className="container py-1">
-          <a className="navbar-brand d-flex align-items-center" href="#">
+        <div className="max-w-7xl mx-auto w-full px-4 py-1">
+          <a className="flex items-center" href="#">
             <i
               className="fas fa-motorcycle me-2"
               style={{
@@ -322,7 +320,7 @@ export default function MenueDelivery() {
               }}
             ></i>
             <span
-              className="fw-bold"
+              className="font-bold"
               style={{
                 background: "linear-gradient(45deg, #b87333, #8c5425)",
                 WebkitBackgroundClip: "text",
@@ -335,12 +333,12 @@ export default function MenueDelivery() {
             </span>
           </a>
 
-          <div className="ms-auto d-flex align-items-center gap-2">
+          <div className="ms-auto flex items-center gap-2">
             {/* ✅ CUSTOMER INFO INDICATOR */}
             {customerInfo && (
               <div className="customer-indicator">
                 <i className="fas fa-user"></i>
-                <span className="d-none d-md-inline">{customerInfo.name}</span>
+                <span className="hidden md:inline">{customerInfo.name}</span>
                 <button
                   className="clear-customer-btn"
                   onClick={handleClearCart}
@@ -352,9 +350,9 @@ export default function MenueDelivery() {
             )}
 
             {/* Language & Currency Selectors */}
-       <div className="position-relative">
+            <div className="relative">
               <button
-                className="currency-selector btn btn-sm d-flex align-items-center gap-2"
+                className="currency-selector flex items-center gap-2 text-sm"
                 style={{
                   backgroundColor: darkMode
                     ? "rgba(255, 255, 255, 0.1)"
@@ -370,17 +368,16 @@ export default function MenueDelivery() {
                   height: "40px",
                 }}
                 onClick={(e) => {
-                  
+
                 }}
               >
-           {t("review")}
+                {t("review")}
               </button>
 
- 
             </div>
 
             <button
-              className="btn btn-sm rounded-circle d-flex align-items-center justify-content-center"
+              className="text-sm rounded-full flex items-center justify-center"
               onClick={toggleDarkMode}
               style={{
                 width: "38px",
@@ -401,7 +398,7 @@ export default function MenueDelivery() {
       </nav>
 
       <main className="main-content">
-        <div className="container py-5">
+        <div className="max-w-7xl mx-auto w-full px-4 py-20">
           <div className="search-container mb-4">
             <div className="search-wrapper" role="search">
               <i className="fas fa-search search-icon"></i>
@@ -524,7 +521,7 @@ export default function MenueDelivery() {
             </div>
 
             <div className="modal-body">
-              <p className="text-muted mb-4">
+              <p className="text-gray-500 mb-4">
                 Please provide your delivery information to continue
               </p>
 

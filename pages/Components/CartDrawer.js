@@ -83,7 +83,7 @@ export default function CartDrawer({
           >
             <div className="cart-drawer-header">
               <h2 className="cart-drawer-title">
-                <i className="fas fa-shopping-cart me-2"></i>
+                <i className="fas fa-shopping-cart mr-2"></i>
                 {t("yourCart")}
               </h2>
               <button className="cart-drawer-close" onClick={onClose}>
@@ -99,7 +99,7 @@ export default function CartDrawer({
                       <li key={item.id} className="cart-item">
                         <img
                           src={"http://localhost:4000/uploads/image/"+item?.product?.image}
-                          className="card-img-top p-2 rounded-4"
+                          className="card-img-top p-2 rounded-2xl"
                           alt={item.product?.name}
                           loading="lazy"
                           style={{ height: "100px", width: "100px" }}
@@ -191,7 +191,7 @@ export default function CartDrawer({
                   <h3 className="cart-empty-title">{t("cartEmpty")}</h3>
                   <p className="cart-empty-text">{t("startShopping")}</p>
                   <button
-                    className="cart-empty-button rounded-3"
+                    className="cart-empty-button rounded-xl"
                     onClick={onClose}
                   >
                     {t("backToMenu")}
@@ -202,17 +202,17 @@ export default function CartDrawer({
 
             {cartItems.length > 0 && (
               <div className="cart-drawer-footer">
-                <button className="cart-continue rounded-3" onClick={onClose}>
-                  <i className="fas fa-arrow-left me-2"></i>
+                <button className="cart-continue rounded-xl" onClick={onClose}>
+                  <i className="fas fa-arrow-left mr-2"></i>
                   {t("continueShopping")}
                 </button>
                 {/* ✅ UPDATED CHECKOUT BUTTON */}
                 <button
-                  className="cart-checkout rounded-3"
+                  className="cart-checkout rounded-xl"
                   onClick={onCheckout}
                 >
                   {t("checkout")}
-                  <i className="fas fa-arrow-right ms-2"></i>
+                  <i className="fas fa-arrow-right ml-2"></i>
                 </button>
               </div>
             )}
