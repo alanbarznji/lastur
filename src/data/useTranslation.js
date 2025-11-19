@@ -33,10 +33,12 @@ export function useTranslation(language) {
       review: "Review Us Here",
       menu: "Menu",
       restorantOPtions: "Restaurant Options",
-      common:" Common",
+      common: " Common",
+      bestliked: "Best Liked",
+      toprated: "Top Rated",
       // ...rest of translations
     },
- 
+
     ar: {
       // Arabic translations
       pageTitle: "سافوري - قائمة طعام شهية",
@@ -93,7 +95,9 @@ export function useTranslation(language) {
       review: "قيمنا هنا",
       menu: "القائمة",
       restorantOPtions: "خيارات المطعم",
-      common:" شائع",
+      common: " شائع",
+      bestliked: "الأكثر إعجاباً",
+      toprated: "الأعلى تقييماً",
       // ...rest of translations
     },
     // Add more languages as needed

@@ -4,6 +4,7 @@ import { DeleteCategoryAction, GetCategoryAction, InsertCategoryAction, PutCateg
 import { DeleteProductAction, GetProductAction, InsertProductAction, PutProductAction } from '@/Redux/Action/ProductAction';
 import { DeleteReviewAction, GetReviewAction } from '@/Redux/Action/ReviewAction';
 import { useTranslation } from '@/src/data/useTranslation';
+import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -25,14 +26,16 @@ const [newItem, setNewItem] = useState({
   category: 1, 
   image: '',
   bestseller: false,
-  RestorantOption:false
+  RestorantOption:false,
+  
   
 });
 const [newCategory, setNewCategory] = useState({
   value: '',
   label: '',
   label_ar: '', // ✅ NEW
-  icon: 'fa-utensils'
+  icon: 'fa-utensils',
+  Priaroty:0
 });
 useEffect(() => {
 async ()=>await handletoken()
@@ -67,12 +70,38 @@ const handleImageUpload = (e) => {
     });
   }
 };
+// bibimbap.png
+// fish.png
+// meal.png
+// pizza.png
+// salad.png
+// tea.png
   const iconOptions = [
-    'fa-utensils', 'fa-hamburger', 'fa-pizza-slice', 'fa-bread-slice',
-    'fa-leaf', 'fa-ice-cream', 'fa-glass-martini', 'fa-french-fries',
-    'fa-coffee', 'fa-drumstick-bite', 'fa-fish', 'fa-cheese',
-    'fa-hotdog', 'fa-stroopwafel', 'fa-cookie', 'fa-apple-alt',
-    'fa-carrot', 'fa-pepper-hot', 'fa-bacon', 'fa-egg'
+{
+name:"bibimbap",
+image:"https://urcompany.cloud/uploads/Icons/bibimbap.png",
+},
+{
+name:"fish",
+image:"https://urcompany.cloud/uploads/Icons/fish.png",
+},
+{
+name:"meal",
+image:"https://urcompany.cloud/uploads/Icons/meal.png",
+},
+{
+name:"pizza",
+image:"https://urcompany.cloud/uploads/Icons/pizza.png",
+},
+{
+name:"salad",
+image:"https://urcompany.cloud/uploads/Icons/salad.png",
+},
+{
+name:"tea",
+image:"https://urcompany.cloud/uploads/Icons/tea.png",
+},
+
   ];
 const dispatch=useDispatch()
   useEffect(() => {
@@ -130,7 +159,7 @@ const handleAddItem = async () => {
   formdata.append("categoryId", newItem.category);
   formdata.append("image", newItem.imageFile);
   formdata.append("bestseller", newItem.bestseller);
-  formData.append("RestorantOption", newItem.RestorantOption);
+  formdata.append("RestorantOption", newItem.RestorantOption);
 
   await dispatch(InsertProductAction(formdata));
   
@@ -210,11 +239,12 @@ const handleAddCategory = async () => {
     InsertCategoryAction(
     newCategory.value, 
     newCategory.icon,
-    newCategory.label_ar || '' // ✅ NEW
+    newCategory.label_ar || '' ,
+    newCategory.Priaroty||categories.length+1
   )
 );
 
-  setNewCategory({ value: '', label: '', label_ar: '', icon: 'fa-utensils' });
+  setNewCategory({ value: '', label: '', label_ar: '', icon: 'fa-utensils',Priaroty:categories });
   setShowAddCategoryModal(false);
   alert('Category added successfully!');
 };
@@ -223,7 +253,8 @@ const handleAddCategory = async () => {
    await dispatch(PutCategoryAction(editingCategory.id,{
     namear:newCategory.label_ar,
     name:newCategory.value,
-    icon:newCategory.icon
+    icon:newCategory.icon,
+    Priaroty:newCategory.Priaroty??0
    }))
     // setNewCategory({ value: '', label: '', icon: 'fa-utensils' });
     setEditingCategory(null);
@@ -475,7 +506,7 @@ const allReviews=useSelector(state=>state.Review.Review)
                         <i className={`fas ${categories.find(c => c.name === item.category)?.icon}`}></i>
                         {categories.find(c => c.name === item.category)?.label}
                       </span>
-                      <span className="item-price">${item.price.toFixed(2)}</span>
+                      <span className="item-price">{item.price.toFixed(0)} IQD</span>
                     </div>
                   </div>
                   <div className="menu-item-actions">
@@ -526,7 +557,12 @@ const allReviews=useSelector(state=>state.Review.Review)
                 return (
                   <div key={category.value} className="category-card">
                     <div className="category-icon-large">
-                      <i className={`fas ${category.icon}`}></i>
+                      <Image 
+                      src={'https://urcompany.cloud/uploads/Icons/'+category.icon+".png"}
+                      alt={category.name}
+                      width={50}
+                      height={50}
+                      />
                     </div>
                     <div className="category-info">
                       <h3>{category.name}</h3>
@@ -709,7 +745,7 @@ const allReviews=useSelector(state=>state.Review.Review)
 
         <div className="form-row">
           <div className="form-group">
-            <label>Price ($) *</label>
+            <label>Price *</label>
             <input
               type="number"
               step="0.01"
@@ -813,6 +849,8 @@ const allReviews=useSelector(state=>state.Review.Review)
           <i className="fas fa-times"></i>
         </button>
       </div>
+<div className='container p-2'>
+
 
       <div className="modal-body">
         <div className="form-row">
@@ -844,18 +882,38 @@ const allReviews=useSelector(state=>state.Review.Review)
             />
           </div>
         </div>
+          <div className="form-group">
+            <label>Priaroty </label>
+            <input
+              type="number"
+              placeholder="مثال: المقبلات"
+              value={newCategory.Priaroty}
+              onChange={(e) => setNewCategory({...newCategory, Priaroty: e.target.value})}
+              dir="rtl"
+            />
+          </div>
+        </div>
 
         <div className="form-group">
           <label>Select Icon *</label>
+          
           <div className="icon-selector">
             {iconOptions.map(icon => (
               <button
                 key={icon}
                 type="button"
-                className={`icon-option ${newCategory.icon === icon ? 'selected' : ''}`}
-                onClick={() => setNewCategory({...newCategory, icon})}
+                className={`icon-option ${newCategory.icon === icon.name ? 'selected' : ''}`}
+                onClick={() => setNewCategory({...newCategory, icon:icon.name})}
               >
-                <i className={`fas ${icon}`}></i>
+      
+<img
+  width={25}
+  height={25}
+  src={`${icon.image}`}
+  alt="icon"
+  className="w-6 h-6"
+/>
+
               </button>
             ))}
           </div>
@@ -890,7 +948,7 @@ const allReviews=useSelector(state=>state.Review.Review)
         </button>
       </div>
     </div>
-  </div>
+ </div>
 )}
     </div>
   );

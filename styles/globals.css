@@ -515,7 +515,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #2d2522 0%, #3d3128 50%, #2d2522 100%);
+  background: linear-gradient(135deg, #2d2522 0%, #bcb3a8 50%, #2d2522 100%);
   z-index: 1;
 }
 
@@ -1425,7 +1425,7 @@ body {
 }
 
 .dashboard-header {
-  background: linear-gradient(135deg, #2d2522, #3d3128);
+  background: linear-gradient(135deg, #2d2522, #bcb3a8);
   padding: 2rem;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
@@ -3161,7 +3161,7 @@ html {
 }
 
 .dark-mode .table-modal .modal-header {
-  background: linear-gradient(135deg, #3d3128, #2d2522);
+  background: linear-gradient(135deg, #bcb3a8, #2d2522);
   border-bottom-color: #444;
 }
 
@@ -4487,8 +4487,8 @@ html {
   background: linear-gradient(
     135deg,
     rgba(255, 255, 255, 0.2) 0%,
-    black 50%,
-    #6b3d28 100%
+ 
+    #bcb3a8 100%
   );
   padding: 2rem 1rem;
   font-family: var(--font-family);
@@ -4527,7 +4527,7 @@ html {
   max-width: 800px;
   margin: 0 auto 3rem;
   text-align: center;
-  color: var(--primary-color);
+  color:#bcb3a8;
   padding: 2rem;
   background: rgba(255, 255, 255, 0.05);
   border-radius: 24px;
@@ -4690,7 +4690,7 @@ html {
 }
 
 .yes-no-option input[type="radio"]:checked + .yes-no-label {
-  background: linear-gradient(135deg, #6b3d28, #8b5a3c);
+  background: linear-gradient(135deg, var(--primary-color) 0%, #f44336 50%, red 100%);
   border-color: #6b3d28;
   color: white;
   transform: scale(1.05);
@@ -4700,7 +4700,7 @@ html {
 .submit-btn {
   width: 100%;
   padding: 1.25rem;
-  background: linear-gradient(135deg, #6b3d28, #8b5a3c);
+  background:  linear-gradient(135deg, var(--primary-color) 0%, #f44336 50%, red 100%);
   color: white;
   border: none;
   border-radius: 16px;
@@ -4799,7 +4799,7 @@ html {
 .success-modal h2 {
   font-size: 2rem;
   font-weight: 800;
-  color: #6b3d28;
+  color:  var(--primary-color) ;
   margin: 0 0 1rem 0;
 }
 
@@ -4812,7 +4812,7 @@ html {
 
 .close-btn {
   padding: 1rem 2.5rem;
-  background: linear-gradient(135deg, #6b3d28, #8b5a3c);
+  background: linear-gradient(135deg, var(--primary-color) 0%, #f44336 50%, red 100%);
   color: white;
   border: none;
   border-radius: 50px;
@@ -4829,7 +4829,7 @@ html {
 
 /* Reviews Modal Styles */
 .reviews-modal {
-  background: white;
+  background:#bcb3a8;
   border-radius: 24px;
   max-width: 900px;
   width: 100%;
@@ -4850,7 +4850,7 @@ html {
 .reviews-modal-header h2 {
   font-size: 1.8rem;
   font-weight: 800;
-  color: #6b3d28;
+ 
   margin: 0;
   display: flex;
   align-items: center;
@@ -5201,11 +5201,16 @@ html {
 position: relative;
 gap: 8px;
 }
+.button-modal button h1{
+  color: white;
+ 
+}
 .button-modal button::after {
 position: absolute;
 content: "";
 bottom: 0;
 left: 0;
+height: 100%;
 width: 100%;
 height: 5px;
 background: var(--primary-color)
@@ -5218,8 +5223,113 @@ content: "";
 z-index: -1;
 bottom:  0;
 left: 0;
-height: 100%;
+height: 100% !important;
 width: 100%;
-background: var(--primary-color)
+background:  var(--primary-color)
 }
  
+/* RTL & LTR Support */
+.rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.ltr {
+  direction: ltr;
+  text-align: left;
+}
+
+/* Navbar Styling */
+.navbar-menu {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1rem 0;
+}
+
+.navbar-menu .navbar-brand {
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+/* Hero Section */
+.hero-section h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.hero-section p {
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+/* Category Buttons */
+.category-btn {
+  transition: all 0.3s ease !important;
+}
+
+.category-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Menu Cards */
+.menu-card {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.menu-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+.menu-card .card-title {
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.menu-card .card-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.card-img-placeholder {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Badge Styling */
+.badge {
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-section h1 {
+    font-size: 2rem;
+  }
+
+  .menu-card {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Smooth Transitions */
+button,
+.card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Text Alignment */
+.rtl .text-center {
+  text-align: right;
+}
+
+.ltr .text-center {
+  text-align: left;
+}
+
+/* Category section alignment */
+.rtl .d-flex {
+  flex-direction: row-reverse;
+}

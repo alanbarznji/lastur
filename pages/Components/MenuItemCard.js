@@ -1,5 +1,5 @@
 import { LoveProductAction } from "@/Redux/Action/ProductAction";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 
 export default function MenuItemCard({
@@ -10,132 +10,289 @@ export default function MenuItemCard({
   darkMode,
   language,
 }) {
-  // ✅ Prevent crash if item is undefined (Next.js build protection)
   if (!item || typeof item !== "object") return null;
-  console.log(item, "<<<<<<<");
-  const [isFavorite, setIsFavorite] = useState(false);
-const dispatch=useDispatch()
-  const getCategoryIcon = (category) => {
-    const categoryIcons = {
-      burgers: "fa-hamburger",
-      sandwiches: "fa-bread-slice",
-      pizzas: "fa-pizza-slice",
-      salads: "fa-leaf",
-      desserts: "fa-ice-cream",
-      drinks: "fa-glass-martini",
-      sides: "fa-french-fries",
-      mains: "fa-utensils",
-    };
-    return categoryIcons[category] || "fa-utensils";
-  };
 
-  const toggleFavorite = (id,count) => {
+  const [data, setData] = useState(
+    JSON.parse(localStorage.getItem("lovedata")) || []
+  );
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [Favorite, setFavorite] = useState(
+    localStorage.getItem("lovedata") || []
+  );
+  const [Loading, setLoading] = useState(false);
+  const dispatch = useDispatch();
+
+  const toggleFavorite = (id, count, date) => {
     setIsFavorite(!isFavorite);
 
-    // ❤️ Create floating hearts animation
     if (!isFavorite) {
-      createFloatingHearts(id,count);
+      createFloatingHearts(id, count, date);
     }
   };
 
-  const createFloatingHearts = (id,count) => {
+  useEffect(() => {
+    const lovedata = JSON.parse(localStorage.getItem("lovedata")) || [];
+    const isLiked = lovedata.filter(
+      (love) =>
+        love.id === item.id && love.Date + 24 * 60 * 60 * 1000 > Date.now()
+    );
+    setFavorite(isLiked);
+  }, [Loading]);
+
+  const createFloatingHearts = (id, count, date) => {
     const formData = new FormData();
-    formData.append("countLike", count+1);
-    console.log("dakodass");
-    dispatch(LoveProductAction(id, formData));
+    formData.append("countLike", count + 1);
+
+    setLoading(true);
+    dispatch(LoveProductAction(id, formData, Date.now()));
     const heartsCount = 10;
-    
+
     for (let i = 0; i < heartsCount; i++) {
       setTimeout(() => {
-        const heart =document.createElement("div");
+        const heart = document.createElement("div");
         heart.className = "floating-heart";
         heart.innerHTML = "❤️";
-        const randomX=Math.random()*window.innerWidth;
-        const randomY=window.innerHeight;
-        heart.style.left=randomX+"px";
-        heart.style.top=randomY+"px";   
+        const randomX = Math.random() * window.innerWidth;
+        const randomY = window.innerHeight;
+        heart.style.left = randomX + "px";
+        heart.style.top = randomY + "px";
         document.body.appendChild(heart);
         setTimeout(() => {
           heart.remove();
         }, 500);
-
-      },i*100)
-      // setTimeout(() => {
-      //   const heart = document.createElement("div");
-      //   heart.className = "floating-heart";
-      //   heart.innerHTML = "❤️";
-
-      //   const randomX = Math.random() * window.innerWidth;
-      //   const randomY = window.innerHeight;
-
-      //   heart.style.left = randomX + "px";
-      //   heart.style.top = randomY + "px";
-      //   document.body.appendChild(heart);
-
-      //   setTimeout(() => {
-      //     heart.remove();
-      //   }, 500);
-      // }, i * 100);
+      }, i * 100);
+      setLoading(false);
     }
   };
 
+  useEffect(() => {
+    const lovedata = JSON.parse(localStorage.getItem("lovedata")) || [];
+    const isLiked = lovedata.some(
+      (love) =>
+        love.id === item.id && love.Date + 24 * 60 * 60 * 1000 > Date.now()
+    );
+    setIsFavorite(isLiked);
+  }, [Loading]);
+
+  const a = data.filter((e) => e.id === item.id);
+
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+
   return (
-    <div className="menu-item-card">
+    <div
+      className="menu-item-card-horizontal"
+      style={{
+        display: "flex",
+        flexDirection: "row",
+        borderRadius: "16px",
+        overflow: "hidden",
+        backgroundColor: "#1a1a1a",
+        border: "1px solid #333",
+        transition: "all 0.3s ease",
+        cursor: "pointer",
+        minHeight: isMobile ? "140px" : "180px",
+      }}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.transform = "translateY(-4px)";
+        e.currentTarget.style.boxShadow =
+          "0 12px 30px rgba(212, 167, 106, 0.25)";
+        e.currentTarget.style.borderColor = "#f44336";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.transform = "translateY(0)";
+        e.currentTarget.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.2)";
+        e.currentTarget.style.borderColor = "#333";
+      }}
+    >
+      {/* Image Container - Left Side */}
       <div
-        className={`card h-100 border-0 shadow-hover ${
-          darkMode ? "bg-dark text-light" : ""
-        }`}
+        className="card-img-container-horizontal"
+        style={{
+          position: "relative",
+          minWidth: isMobile ? "120px" : "200px",
+          width: isMobile ? "120px" : "200px",
+          height: isMobile ? "140px" : "180px",
+          overflow: "hidden",
+          backgroundColor: "#f44336",
+ 
+        }}
       >
-        <div className="card-img-container" data-category={item.category}>
-          <div className="item-icon">
-            <img
-              src={`${item.imageUrl}`}
-              className="card-img-top"
-              alt={item.name}
-              loading="lazy"
-            />
-          </div>
+        <img
+          src={`${item.imageUrl}`}
+          alt={language === "ar" ? item.namear : item.name}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transition: "transform 0.3s ease",
+          }}
+          onMouseEnter={(e) => {
+            e.target.style.transform = "scale(1.08)";
+          }}
+          onMouseLeave={(e) => {
+            e.target.style.transform = "scale(1)";
+          }}
+          loading="lazy"
+        />
 
-          <div className="item-badges">
-            {item.bestseller && (
-              <span className="badge badge-bestseller">
-                <i className="fas fa-star me-1"></i> {t("bestseller")}
-              </span>
-            )}
-            {item.new && <span className="badge badge-new">{t("new")}</span>}
+        {/* Bestseller Badge */}
+        {item.bestseller && (
+          <div
+            style={{
+              position: "absolute",
+              top: "10px",
+              left: language === "ar" ? "auto" : "10px",
+              right: language === "ar" ? "10px" : "auto",
+              backgroundColor: "#d4a76a",
+              color: "white",
+              padding: "4px 10px",
+              borderRadius: "12px",
+              fontSize: "0.7rem",
+              fontWeight: "600",
+              display: "flex",
+              alignItems: "center",
+              gap: "4px",
+              zIndex: 2,
+            }}
+          >
+            <i className="fas fa-star"></i>
+            {t("bestseller") || "الأكثر طلباً"}
           </div>
+        )}
 
-          <div className="category-badge">{t(`${item.category.name}`)}</div>
+        {/* Heart Button */}
+        <button
+          style={{
+            position: "absolute",
+            bottom: "10px",
+            left: language === "ar" ? "auto" : "10px",
+            right: language === "ar" ? "10px" : "auto",
+            width: "36px",
+            height: "36px",
+            borderRadius: "50%",
+            backgroundColor: "rgba(255, 255, 255, 0.95)",
+            border: "none",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: "pointer",
+            zIndex: 3,
+            transition: "all 0.3s ease",
+            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.2)",
+          }}
+          onClick={() => {
+            Favorite.length >= 1 &&
+            Favorite[0].Date + 24 * 60 * 60 * 1000 > Date.now()
+              ? window.alert(
+                  language === "en"
+                    ? "You can like this item once every 24 hours"
+                    : "يمكنك الإعجاب بهذا العنصر مرة واحدة كل 24 ساعة"
+                )
+              : toggleFavorite(item.id, item.countLike, item.createdAt);
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = "#ff4081";
+            e.currentTarget.style.transform = "scale(1.15)";
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.95)";
+            e.currentTarget.style.transform = "scale(1)";
+          }}
+        >
+          <i
+            className={`fa-heart ${
+              isFavorite ||
+              (Favorite.length >= 1 &&
+                Favorite[0].Date + 24 * 60 * 60 * 1000 > Date.now())
+                ? "fas"
+                : "far"
+            }`}
+            style={{
+              fontSize: "1.1rem",
+              color:
+                isFavorite ||
+                (Favorite.length >= 1 &&
+                  Favorite[0].Date + 24 * 60 * 60 * 1000 > Date.now())
+                  ? "#e91e63"
+                  : "#333",
+              transition: "color 0.3s ease",
+            }}
+          ></i>
+        </button>
+      </div>
 
-          <div className="overlay-buttons">
-            <button
-              className="action-btn favorite"
-              aria-label="Add to favorites"
-              onClick={()=>toggleFavorite(item.id,item.countLike)}
-            >
-              <i
-                className={`fa-heart ${
-                  isFavorite ? "fas text-danger  " : "far"
-                }`}
-              ></i>
-            </button>
-          </div>
+      {/* Content Container - Right Side / Bottom on Mobile */}
+      <div
+        style={{
+          padding: isMobile ? "12px" : "16px",
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+          flex: 1,
+          justifyContent: "space-between",
+        }}
+      >
+        {/* Title */}
+        <div>
+          <h5
+            style={{
+              margin: 0,
+              fontSize: isMobile ? "0.95rem" : "1.1rem",
+              fontWeight: "700",
+              color: "#f5f5f5",
+              lineHeight: "1.4",
+            }}
+          >
+            {language === "ar" ? item.namear : item.name}
+          </h5>
         </div>
 
-        <div className="card-body d-flex flex-column">
-          <div className="d-flex justify-content-between align-items-start mb-2">
-            <h5 className="item-title">
-              {language == "ar" ? item.namear : item.name}
-            </h5>
-            <div className="price-tag-new">{item.price} IQD</div>
-          </div>
+        {/* Description */}
+        <p
+          style={{
+            margin: 0,
+            fontSize: isMobile ? "0.75rem" : "0.8rem",
+            color: "#999",
+            lineHeight: "1.4",
+            // display: "-webkit-box",
+            WebkitLineClamp: isMobile ? 1 : 2,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            flex: 1,
+          }}
+        >
+          {language === "ar" ? item.descriptionar : item.description}
+        </p>
 
-          <div className="item-content">
-            <div className="item-description-wrapper">
-              <p className="item-description-new">
-                {language == "ar" ? item.descriptionar : item.description}
-              </p>
-            </div>
+        {/* Footer: Price and Add Button */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: isMobile ? "8px" : "12px",
+            paddingTop: "8px",
+          }}
+        >
+          <div
+            style={{
+              fontSize: isMobile ? "1rem" : "1.15rem",
+              fontWeight: "700",
+              color: "#f44336",
+              textShadow: "0 2px 4px rgba(0, 0, 0, 0.3)",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {item.price}
+            <span
+              style={{
+                fontSize: isMobile ? "0.65rem" : "0.7rem",
+                marginLeft: "4px",
+              }}
+            >
+              IQD
+            </span>
           </div>
         </div>
       </div>

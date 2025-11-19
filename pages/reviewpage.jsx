@@ -1,8 +1,10 @@
 import { GetReviewAction, InsertReviewAction } from '@/Redux/Action/ReviewAction';
 import { useTranslation } from '@/src/data/useTranslation';
+import Image from 'next/image';
 import Link from 'next/link';
 import React, { use, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import logo from "../pages/assets/Logo.png";
 export default function ReviewPage() {
   const [language, setLanguage] = useState('en');
   const [showSuccess, setShowSuccess] = useState(false);
@@ -13,8 +15,8 @@ export default function ReviewPage() {
  const dispatch=useDispatch()
   const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
   const languages = [
-    { code: "en", name: "English", flag: "🇺🇸" },
-    { code: "ar", name: "العربية", flag: "🇸🇦" },
+    { code: "en", name: "English", flag: "🌐" },
+    { code: "ar", name: "العربية", flag: "🌐" },
   ];
 
  
@@ -187,32 +189,25 @@ formData.atmosphere,
           darkMode ? "navbar-dark" : "navbar-light"
         } sticky-top shadow-sm`}
         style={{
-          background: darkMode
-            ? "linear-gradient(135deg, #252018 0%, #3d3128 100%)"
-            : "linear-gradient(135deg, #f9f6f3 0%, #e8d5c0 100%)",
+        
+          background: "linear-gradient(135deg, #252018 0%, #bcb3a8 100%)",
           padding: "12px 0",
+      
         }}
       >
         <div className="container py-1">
-          <a className="navbar-brand d-flex align-items-center" href="#">
-            <i
-              className="fas fa-utensils me-2"
-              style={{
-                color: "linear-gradient(45deg, #b87333, #8c5425)",
-                fontSize: "1.5rem",
-              }}
-            ></i>
+        <a className="navbar-brand d-flex align-items-center" href="#">
             <span
               className="fw-bold"
               style={{
                 background: "linear-gradient(45deg, #b87333, #8c5425)",
                 WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
+                WebkitTextFillColor: "#bcb3a8",
                 fontSize: "1.6rem",
                 letterSpacing: "0.5px",
               }}
             >
-              UR
+              <Image src={logo} height={50} width={50} />
             </span>
           </a>
 
@@ -259,13 +254,13 @@ formData.atmosphere,
               </button>
 
               {showLanguageDropdown && (
-                <div
+                       <div
                   className="language-dropdown position-absolute mt-2 shadow-lg rounded-3 z-1 custom-dropdown"
                   style={{
                     minWidth: "220px",
                     [language === "ar" ? "left" : "right"]: 0,
-                    backgroundColor: darkMode ? "#2a2a2a" : "white",
-                    border: darkMode ? "1px solid #444" : "1px solid #ddd",
+                    backgroundColor: "#bcb3a8",
+                    border: "2px solid #bcb3a8",
                     padding: "0.5rem",
                     animation: "fadeSlideIn 0.3s ease",
                     transformOrigin:
@@ -287,11 +282,9 @@ formData.atmosphere,
                         borderRadius: "10px",
                         cursor: "pointer",
                         backgroundColor:
-                          language === lang.code
-                            ? darkMode
-                              ? "rgba(255, 126, 95, 0.2)"
-                              : "rgba(255, 107, 107, 0.1)"
-                            : "transparent",
+                          language === lang.code ? "red" : "transparent",
+                        color:
+                          "white",
                       }}
                     >
                       <span style={{ fontSize: "1.2rem" }}>{lang.flag}</span>
@@ -354,24 +347,7 @@ formData.atmosphere,
               </span>
             </button>
 
-            {/* Dark Mode Toggle */}
-            <button
-              className="btn btn-sm rounded-circle d-flex align-items-center justify-content-center"
-              onClick={toggleDarkMode}
-              style={{
-                width: "38px",
-                height: "38px",
-                backgroundColor: darkMode
-                  ? "rgba(255, 255, 255, 0.1)"
-                  : "rgba(0, 0, 0, 0.05)",
-              }}
-            >
-              {darkMode ? (
-                <i className="fas fa-sun" style={{ color: "#ff7e5f" }}></i>
-              ) : (
-                <i className="fas fa-moon"></i>
-              )}
-            </button>
+    
           </div>
         </div>
       </nav>

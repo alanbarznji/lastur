@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: " http://localhost:4000/api/v1",
+  baseURL: " https://urcompany.cloud/api/api/v1",
   headers: { "Content-Type": "application/json" },
 });
 
@@ -194,6 +194,13 @@ export const LoveProductAction = (id,formData) => {
           Authorization: `Bearer ${localStorage.getItem("Token")}`,
         },
       });// backend sends 204 with no body
+      localStorage.setItem(
+        "lovedata",
+        JSON.stringify([
+          ...JSON.parse(localStorage.getItem("lovedata") || "[]"),
+          { id: id, Date: Date.now() },
+        ])
+      );
       const list = await API.get(`/product`);
       dispatch({
         type: "ProductPut",

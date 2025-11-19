@@ -1,4 +1,4 @@
-// pages/Components/MenuePage.js - UPDATED WITH TABLE SELECTION
+// pages/Components/MenuePage_UPDATED.js
 import { useState, useEffect, useRef } from "react";
 import Head from "next/head";
 import CategorySlider from "./Components/CategorySlider";
@@ -14,6 +14,10 @@ import { DeleteOrdersAction, InsertOrdersAction } from "@/Redux/Action/OrderActi
 import Link from "next/link";
 import { FaStar } from "react-icons/fa";
 import Image from "next/image";
+
+ 
+
+// Main Component
 export default function MenuePage() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [darkMode, setDarkMode] = useState(false);
@@ -27,36 +31,32 @@ export default function MenuePage() {
   const [buttonSelection, setButtonSelection] = useState("common");
   const dispatch = useDispatch();
   const categoryRefs = useRef({});
-  
+
   useEffect(() => {
     dispatch(GetProductAction());
     dispatch(GetCategoryAction());
   }, []);
- 
- 
+
   const product = useSelector((state) => state.Product.Product);
- 
   const Category = useSelector((state) => state.Category.Category);
 
   const languages = [
-    { code: "en", name: "English", flag: "🇺🇸" },
- 
-    { code: "ar", name: "العربية", flag: "🇸🇦" },
+    { code: "en", name: "English", flag: "🌐" },
+    { code: "ar", name: "العربية", flag: "🌐"},
   ];
 
- 
   // Custom hooks
   const { t } = useTranslation(language);
   const { convertPrice, getCurrencySymbol } = useCurrencyConverter(currency);
 
-  const categories = [{ name: "all",namear:"الكل"  }, ...Category];
+  const categories = [{ name: "all", namear: "الكل" }, ...Category];
 
   // Filter only by search query, not by category
   const filteredMenu = product.filter((item) => {
     if (
       searchQuery &&
       !item.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
-      !item.description.toLowerCase().includes(searchQuery.toLowerCase())&&
+      !item.description.toLowerCase().includes(searchQuery.toLowerCase()) &&
       !item.namear.toLowerCase().includes(searchQuery.toLowerCase()) &&
       !item.descriptionar.toLowerCase().includes(searchQuery.toLowerCase())
     )
@@ -77,27 +77,35 @@ export default function MenuePage() {
   // Scroll to category section
   const scrollToCategory = (categoryName) => {
     setActiveCategory(categoryName);
+    
     if (categoryName === "all") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (categoryRefs.current[categoryName]) {
-      const offset = 150; // Offset for navbar
-      const elementPosition = categoryRefs.current[categoryName].getBoundingClientRect().top;
+      const offset = 150;
+      const elementPosition =
+        categoryRefs.current[categoryName].getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - offset;
       window.scrollTo({ top: offsetPosition, behavior: "smooth" });
     }
   };
-const getFilteredProductsByButton = (e) => {
-  setButtonSelection(e);
- if (buttonSelection === "suggest") {
-   console.log(product.filter(item => item.RestorantOption === false),"product------ ");
-   setfiltershow( product.filter(item => item.RestorantOption === true))
-  } else {
-    console.log(product.length);
-    setfiltershow( product)
-    console.log(product,"product------ ");
-    return product;
+
+  const getFilteredProductsByButton = (e) => {
+    setButtonSelection(e);
+    console.log(e,"<<<<<<<<<");
+    if (e === "suggest") {
+      setfiltershow(product.filter((item) => item.RestorantOption === true));
     }
-}
+ 
+    else if (e === "toprated") {
+ 
+setfiltershow(product.sort((a,b)=>b.countLike-a.countLike))
+console.log(filtershow,"toprated");
+    }
+    else {
+      setfiltershow(product.filter((item) => item.bestseller === true));
+    }
+  };
+
   const toggleDarkMode = () => {
     setDarkMode(!darkMode);
     if (!darkMode) {
@@ -112,7 +120,6 @@ const getFilteredProductsByButton = (e) => {
   };
 
   const handleSearch = (e) => setSearchQuery(e.target.value);
- 
 
   useEffect(() => {
     const storedDarkMode = localStorage.getItem("darkMode");
@@ -122,7 +129,9 @@ const getFilteredProductsByButton = (e) => {
       document.body.classList.toggle("dark-mode", isDarkMode);
       document.body.classList.toggle("light-mode", !isDarkMode);
     } else {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      ).matches;
       setDarkMode(prefersDark);
       document.body.classList.toggle("dark-mode", prefersDark);
       document.body.classList.toggle("light-mode", !prefersDark);
@@ -135,7 +144,6 @@ const getFilteredProductsByButton = (e) => {
       setShowLanguageModal(true);
     }
 
-   
     const storedCurrency = localStorage.getItem("currency");
     if (storedCurrency) setCurrency(storedCurrency);
   }, []);
@@ -156,57 +164,40 @@ const getFilteredProductsByButton = (e) => {
     return languages.find((lang) => lang.code === language) || languages[0];
   };
 
- 
-
   return (
-    <div className={ "dark-mode "  }>
-      {/* <Head>
-        <title>{t("pageTitle")}</title>
-        <meta name="description" content={t("pageDescription")} />
-      </Head> */}
-
+    <div className="dark-mode">
       <nav
-        className={`navbar navbar-expand ${
-          darkMode ? "navbar-dark" : ""
-        } sticky-top shadow-sm`}
+        className={`navbar navbar-expand ${darkMode ? "navbar-dark" : ""} sticky-top shadow-sm`}
         style={{
-          // background:  
-            //  "linear-gradient(135deg, #252018 0%, #3d3128 100%)"
- 
+          background: "linear-gradient(135deg, #252018 0%, #bcb3a8 100%)",
           padding: "12px 0",
         }}
       >
         <div className="container py-1">
           <a className="navbar-brand d-flex align-items-center" href="#">
- 
             <span
               className="fw-bold"
               style={{
                 background: "linear-gradient(45deg, #b87333, #8c5425)",
                 WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
+                WebkitTextFillColor: "#bcb3a8",
                 fontSize: "1.6rem",
                 letterSpacing: "0.5px",
               }}
             >
-              <Image src={logo} height={50} width={50}/>
+              <Image src={logo} height={50} width={50} />
             </span>
           </a>
 
           <div className="ms-auto d-flex align-items-center gap-2">
-
-
             {/* Language Selector */}
             <div className="position-relative">
               <button
                 className="language-selector btn btn-sm d-flex align-items-center gap-2"
                 style={{
-                  backgroundColor: 
-                    "#f44336",
-              
-                  border:  "1px solid rgba(255, 255, 255, 0.2)",
-               
-                  color: "var(--text-color)",
+                  backgroundColor: "transparent",
+                  border: "1px solid rgba(255, 255, 255, 0.2)",
+                  color: "white",
                   borderRadius: "20px",
                   padding: "8px 16px",
                   transition: "all 0.3s ease",
@@ -216,16 +207,12 @@ const getFilteredProductsByButton = (e) => {
                 onClick={(e) => {
                   e.stopPropagation();
                   setShowLanguageDropdown(!showLanguageDropdown);
-     
                 }}
               >
                 <span style={{ fontSize: "1.2rem" }}>
                   {getCurrentLanguage()?.flag}
                 </span>
-                <span
-                  className="d-none d-md-inline"
-                  style={{ fontWeight: "500" }}
-                >
+                <span className="d-none d-md-inline" style={{ fontWeight: "500" }}>
                   {getCurrentLanguage()?.name}
                 </span>
                 <i
@@ -240,8 +227,8 @@ const getFilteredProductsByButton = (e) => {
                   style={{
                     minWidth: "220px",
                     [language === "ar" ? "left" : "right"]: 0,
-                    backgroundColor:   "#2a2a2a" ,
-                    border:   "1px solid #f44336"  ,
+                    backgroundColor: "#bcb3a8",
+                    border: "2px solid #bcb3a8",
                     padding: "0.5rem",
                     animation: "fadeSlideIn 0.3s ease",
                     transformOrigin:
@@ -263,10 +250,9 @@ const getFilteredProductsByButton = (e) => {
                         borderRadius: "10px",
                         cursor: "pointer",
                         backgroundColor:
-                          language === lang.code
-                            ?   "#f44336"
-                             
-                            : "transparent",
+                          language === lang.code ? "red" : "transparent",
+                        color:
+                          "white",
                       }}
                     >
                       <span style={{ fontSize: "1.2rem" }}>{lang.flag}</span>
@@ -277,56 +263,50 @@ const getFilteredProductsByButton = (e) => {
               )}
             </div>
 
-            {/* Currency Selector */}
-        <div className="position-relative">
-              <Link
-                className="currency-selector btn btn-sm d-flex align-items-center gap-2"
-                style={{
-                  backgroundColor: "#f44336",
-                  border:  "1px solid rgba(255, 255, 255, 0.2)",
-                   
-                  color: darkMode ? "#333333" : "#333333",
-                  borderRadius: "20px",
-                  padding: "8px 16px",
-                  transition: "all 0.3s ease",
-                  boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
-                  height: "40px",
-                }}
-    
-      href = "/reviewpage"  
-                   
-          
-              >
-           {t("review")}
-              </Link>
+            {/* Reviews Link */}
+            <Link
+              className="btn btn-sm d-flex align-items-center gap-2"
+              style={{
+                backgroundColor: "transparent",
+                border: "1px solid rgba(255, 255, 255, 0.2)",
+                color: "white",
+                borderRadius: "20px",
+                padding: "8px 16px",
+                transition: "all 0.3s ease",
+                boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
+                height: "40px",
+                textDecoration: "none",
+              }}
+              href="/reviewpage"
+            >
+              {t("review")}
+            </Link>
 
- 
-            </div>
-
-            {/* Dark Mode Toggle */}
+            {/* Reviews Modal Button */}
             <button
               className="btn btn-sm rounded-circle d-flex align-items-center justify-content-center"
-              onClick={()=>{
-
-              }}
+              onClick={() => {
+                setshowReviewsModal(true)
+                getFilteredProductsByButton("common")}
+              }
               style={{
                 width: "38px",
                 height: "38px",
-                backgroundColor:  "#f44336"
-                  
+                backgroundColor:"transparent",
+                boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
               }}
             >
-                 {/* <span className="">{language=="ar"?"شائع":"Common"}</span> */}
-        < FaStar size={24} onClick={()=>setshowReviewsModal(true)} color={
-            "#2a2a2a"
-          }/>
+              <FaStar size={20} color="white" />
             </button>
           </div>
         </div>
       </nav>
 
-      <main className="main-content">
+      <main className="main-content" style={{
+        background:'#bcb3a8'
+      }}>
         <div className="container py-5">
+          {/* Search Container */}
           <div className="search-container mb-4">
             <div className="search-wrapper" role="search">
               <i className="fas fa-search search-icon"></i>
@@ -348,6 +328,8 @@ const getFilteredProductsByButton = (e) => {
             </div>
           </div>
 
+  
+          {/* Category Slider */}
           <CategorySlider
             categories={categories}
             activeCategory={activeCategory}
@@ -357,50 +339,34 @@ const getFilteredProductsByButton = (e) => {
             darkMode={darkMode}
           />
 
+          {/* Menu Items */}
           {filteredMenu.length > 0 ? (
             <div>
-              {Category.map((category) => {
+              {Category .sort((e,b) => e.Priaroty-b.Priaroty).map((category) => {
                 const categoryProducts = groupedProducts[category.name];
-                if (!categoryProducts || categoryProducts.length === 0) return null;
+                if (!categoryProducts || categoryProducts.length === 0)
+                  return null;
 
                 return (
                   <div
                     key={category._id}
                     ref={(el) => (categoryRefs.current[category.name] = el)}
-                    className="category-section"
-                    style={{ marginBottom: "3rem" }}
+                    className="menu-grid-section"
                   >
                     {/* Category Header */}
-                    <div className="category-header" style={{
-                      marginBottom: "1.5rem",
-                      paddingBottom: "0.75rem",
-                      borderBottom: "2px solid #f44336",
-                    }}>
-                      <h2 style={{
-                        fontSize: "1.8rem",
-                        fontWeight: "bold",
-                        color: darkMode ? "#f44336" : "#f44336",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.5rem"
-                      }}>
-                        {category.icon && <i className={category.icon}></i>}
+                    <div className="menu-grid-title">
+                      {category.icon && <i className={category.icon}></i>}
+                      <span>
                         {language === "ar" ? category.namear : category.name}
-                        <span style={{
-                          fontSize: "0.9rem",
-                          fontWeight: "normal",
-                          color: darkMode ? "#999" : "#666",
-                          marginLeft: language === "ar" ? "0" : "auto",
-                          marginRight: language === "ar" ? "auto" : "0"
-                        }}>
-                          ({categoryProducts.length})
-                        </span>
-                      </h2>
+                      </span>
+                      <span style={{ marginLeft: "auto", fontSize: "0.9rem" }}>
+                        ({categoryProducts.length})
+                      </span>
                     </div>
 
                     {/* Products Grid */}
                     <div className="menu-grid">
-                      {categoryProducts.map((item, index) => (
+                      {categoryProducts. map((item, index) => (
                         <div
                           key={item.id}
                           className="menu-item"
@@ -432,14 +398,14 @@ const getFilteredProductsByButton = (e) => {
           )}
         </div>
       </main>
- 
-    
+
+      {/* Reviews Modal */}
+  
               {showReviewsModal && (
         <div className="modal-overlay dark-mode" onClick={() => setshowReviewsModal(false)}>
-          <div className="reviews-modal "     style={{
-          background: darkMode
-            ? "linear-gradient(135deg, #252018 0%, #3d3128 100%)"
-            : "linear-gradient(135deg, #f9f6f3 0%, #e8d5c0 100%)",
+          <div className="reviews-modal " style={{
+          background:  
+             "#bcb3a8",
         }} onClick={(e) => e.stopPropagation()} dir={language === 'ar' ? 'rtl' : 'ltr'}>
             <div className="reviews-modal-header">
               <h2>
@@ -457,8 +423,6 @@ const getFilteredProductsByButton = (e) => {
             ()=>  getFilteredProductsByButton("suggest")
             }>
               <h1>{t("restorantOPtions")}</h1>
-               
-           
                 <span className={buttonSelection!=="suggest"?"":"modal-button-animation"}></span>
             </button>
             <button onClick={
@@ -469,6 +433,14 @@ const getFilteredProductsByButton = (e) => {
               </h1>
                 <span className={buttonSelection!=="common"?"":"modal-button-animation"}></span>
             </button>
+            <button onClick={
+            ()=>  getFilteredProductsByButton("toprated")
+            }>
+              <h1>
+                {t("toprated")}
+              </h1>
+                <span className={buttonSelection!=="toprated"?"":"modal-button-animation"}></span>
+            </button>
           
                 </div>
               {
@@ -476,7 +448,7 @@ const getFilteredProductsByButton = (e) => {
             
                 <div className={darkMode ? "dark-mode reviews-list" : "light-mode reviews-list" } >
                 
-                  {filtershow.filter(e=>e.bestseller==true).map((item, index) => {
+                  {filtershow .map((item, index) => {
                     console.log();
                             return  <div
                   key={item.id}
@@ -501,7 +473,6 @@ const getFilteredProductsByButton = (e) => {
           </div>
         </div>
       )}
- 
     </div>
   );
 }

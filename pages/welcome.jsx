@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
-
+import Image from 'next/image';
+import logo from '../pages/assets/Logo.png';
 export default function WelcomePage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
@@ -35,10 +36,7 @@ export default function WelcomePage() {
     return (
       <div className="loading-screen">
         <div className="loading-content">
-          <div className="logo-container">
-            <i className="fas fa-utensils logo-icon"></i>
-            <h1 className="brand-name">UR</h1>
-          </div>
+       <Image src={logo} height={200} width={200}/>
           
           <div className="loading-spinner">
             <div className="spinner"></div>
@@ -54,7 +52,7 @@ export default function WelcomePage() {
             left: 0;
             width: 100%;
             height: 100vh;
-            background: linear-gradient(135deg, #2d2522 0%, #3d3128 50%, #2d2522 100%);
+            background: linear-gradient(135deg, rgb(37, 32, 24) 0%, rgb(188, 179, 168) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
