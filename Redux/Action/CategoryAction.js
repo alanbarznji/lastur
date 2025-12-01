@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: " http://localhost:4000/api/v1",
+  baseURL: "https://urcompany.cloud/api/api/v1",
   headers: { "Content-Type": "application/json" },
 });
 
@@ -106,19 +106,16 @@ export const GetOneCategoryAction = (id) => {
 };
 
 // ===== CREATE =====
-export const InsertCategoryAction = (
-    name,
-    icon,
-    namear
-) => {
+export const InsertCategoryAction = (name, icon, namear, Priaroty) => {
   return async (dispatch) => {
     dispatch({ type: "CategoryReqStart" });
     try {
-      console.log(name,icon,"name,icon");
+      console.log(name, icon, "name,icon");
       await API.post(`/category`, {
         name,
         icon,
-        namear
+        namear,
+        Priaroty,
       });
       // your reducer expects list in payload, and delete returns 204 with no body,
       // so we standardize by refreshing the list after mutations:

@@ -236,7 +236,7 @@ body {
 .card-img-container {
   position: relative;
   overflow: hidden;
-  height: 200px;
+ 
 }
 
 .card-img-top {
@@ -2094,7 +2094,7 @@ body {
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
-  display: -webkit-box;
+ 
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 }
@@ -2137,3 +2137,19 @@ body {
 .action-btn.favorite .text-danger {
   color: #e74c3c !important;
 }
+
+/* newww */
+.ProductList{
+  position: relative;
+  text-align: center;
+  display: flex;
+ align-content: center !important;
+}
+.ProductList::after {
+ 
+}
+ 
+.ProductList::before {
+ 
+}
+ 

@@ -1,110 +1,73 @@
+// pages/ReviewPage.jsx - Mobile Optimized with Unified Navbar
 import { GetReviewAction, InsertReviewAction } from '@/Redux/Action/ReviewAction';
 import { useTranslation } from '@/src/data/useTranslation';
-import Link from 'next/link';
-import React, { use, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { FaStar, FaTimes, FaCheck, FaPaperPlane, FaInbox, FaThumbsUp, FaThumbsDown } from 'react-icons/fa';
+import Navbar from './Components/MenuePage/Navbar';
+ 
+
 export default function ReviewPage() {
   const [language, setLanguage] = useState('en');
   const [showSuccess, setShowSuccess] = useState(false);
   const [showReviewsModal, setShowReviewsModal] = useState(false);
-  // const [allReviews, setAllReviews] = useState([]);
   const [darkMode, setDarkMode] = useState(false);
-  // const [language, setLanguage] = useState("en");
- const dispatch=useDispatch()
-  const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
-  const languages = [
-    { code: "en", name: "English", flag: "🇺🇸" },
-    { code: "ar", name: "العربية", flag: "🇸🇦" },
-  ];
-
- 
-  // Custom hooks
+  
+  const dispatch = useDispatch();
   const { t } = useTranslation(language);
- useEffect(() => {
-  dispatch(GetReviewAction())
- },[])
-const allReviews=useSelector(state=>state.Review.Review)
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    if (!darkMode) {
-      document.body.classList.add("dark-mode");
-      document.body.classList.remove("light-mode");
-      localStorage.setItem("darkMode", "true");
-    } else {
-      document.body.classList.add("light-mode");
-      document.body.classList.remove("dark-mode");
-      localStorage.setItem("darkMode", "false");
-    }
-  };
+  
+  useEffect(() => {
+    dispatch(GetReviewAction());
+  }, []);
 
- 
- 
+  const allReviews = useSelector(state => state.Review.Review) || [];
+
   useEffect(() => {
     const storedDarkMode = localStorage.getItem("darkMode");
     if (storedDarkMode) {
-      const isDarkMode = storedDarkMode === "true";
-      setDarkMode(isDarkMode);
-      document.body.classList.toggle("dark-mode", isDarkMode);
-      document.body.classList.toggle("light-mode", !isDarkMode);
-    } else {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      setDarkMode(prefersDark);
-      document.body.classList.toggle("dark-mode", prefersDark);
-      document.body.classList.toggle("light-mode", !prefersDark);
+      setDarkMode(storedDarkMode === "true");
     }
 
     const storedLanguage = localStorage.getItem("language");
     if (storedLanguage) {
       setLanguage(storedLanguage);
-    } else {
-      setShowLanguageModal(true);
     }
-
-   
-
- 
   }, []);
 
   useEffect(() => {
     localStorage.setItem("language", language);
-    document.documentElement.setAttribute(
-      "dir",
-      language === "ar" ? "rtl" : "ltr"
-    );
+    document.documentElement.setAttribute("dir", language === "ar" ? "rtl" : "ltr");
   }, [language]);
-
-  // Load reviews when modal opens
-  const loadReviews = () => {
-    const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
-    // setAllReviews(reviews);
-    setShowReviewsModal(true);
-  };
 
   const getRatingLabel = (value) => {
     const labels = {
-      excellent: t('excellent'),
-      veryGood: t('veryGood'),
-      good: t('good'),
-      poor: t('poor')
+      excellent: language === 'ar' ? 'ممتاز' : 'Excellent',
+      veryGood: language === 'ar' ? 'جيد جداً' : 'Very Good',
+      good: language === 'ar' ? 'جيد' : 'Good',
+      poor: language === 'ar' ? 'ضعيف' : 'Poor'
     };
     return labels[value] || value;
   };
 
+  const getRatingColor = (value) => {
+    const colors = {
+      excellent: 'bg-emerald-500',
+      veryGood: 'bg-blue-500',
+      good: 'bg-amber-500',
+      poor: 'bg-red-500'
+    };
+    return colors[value] || 'bg-gray-500';
+  };
+
   const formatDate = (isoString) => {
+    if (!isoString) return '';
     const date = new Date(isoString);
     return date.toLocaleDateString(language === 'ar' ? 'ar-SA' : 'en-US', {
-      year: 'numeric',
-      month: 'long',
+      month: 'short',
       day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
+      year: 'numeric'
     });
   };
- 
-  const getCurrentLanguage = () => {
-    return languages.find((lang) => lang.code === language) || languages[0];
-  };
- 
 
   const [formData, setFormData] = useState({
     customerService: '',
@@ -118,10 +81,10 @@ const allReviews=useSelector(state=>state.Review.Review)
   });
 
   const ratingOptions = [
-    { value: 'excellent', label: t('excellent') },
-    { value: 'veryGood', label: t('veryGood') },
-    { value: 'good', label: t('good') },
-    { value: 'poor', label: t('poor') }
+    { value: 'excellent', label: language === 'ar' ? 'ممتاز' : 'Excellent', emoji: '😍' },
+    { value: 'veryGood', label: language === 'ar' ? 'جيد جداً' : 'Very Good', emoji: '😊' },
+    { value: 'good', label: language === 'ar' ? 'جيد' : 'Good', emoji: '🙂' },
+    { value: 'poor', label: language === 'ar' ? 'ضعيف' : 'Poor', emoji: '😞' }
   ];
 
   const handleRatingChange = (field, value) => {
@@ -134,527 +97,380 @@ const allReviews=useSelector(state=>state.Review.Review)
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(formData);
-    // Validation
+    
     if (!formData.customerService || !formData.foodTaste || 
         !formData.cleanliness || !formData.atmosphere) {
-      alert(t('requiredField'));
+      alert(language === 'ar' ? 'يرجى ملء جميع الحقول المطلوبة' : 'Please fill all required fields');
       return;
     }
 
-    // Store review in localStorage
-    const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
-    reviews.push({
-      ...formData,
-      timestamp: new Date().toISOString(),
-      language: language
-    });
-    localStorage.setItem('reviews', JSON.stringify(reviews));
-    formData.recommend=formData.recommend==='yes'?true:false
-dispatch(InsertReviewAction(
-  
-formData.customerService,
-formData.foodTaste,
-formData.ratingambience,
-formData.cleanliness,
-formData.newDishes,
-formData.favoriteThings,
-formData.recommend,
-formData.suggestions,
-formData.atmosphere,
- 
-))
-    // Show success message
+    dispatch(InsertReviewAction(
+      formData.customerService,
+      formData.foodTaste,
+      formData.ratingambience,
+      formData.cleanliness,
+      formData.newDishes,
+      formData.favoriteThings,
+      formData.recommend === 'yes',
+      formData.suggestions,
+      formData.atmosphere,
+    ));
+
     setShowSuccess(true);
-    
-    // // Reset form
-    // setFormData({
-    //   customerService: '',
-    //   foodTaste: '',
-    //   cleanliness: '',
-    //   atmosphere: '',
-    //   newDishes: '',
-    //   suggestions: '',
-    //   favoriteThings: '',
-    //   recommend: ''
-    // });
   };
 
   return (
-    <div className="review-page" dir={language === 'ar' ? 'rtl' : 'ltr'} style={{padding:0}}>
-      <nav
-        className={`flex items-center sticky top-0 shadow-sm z-50`}
-        style={{
-          background: darkMode
-            ? "linear-gradient(135deg, #252018 0%, #3d3128 100%)"
-            : "linear-gradient(135deg, #f9f6f3 0%, #e8d5c0 100%)",
-          padding: "12px 0",
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-4 py-1 w-full">
-          <a className="navbar-brand flex items-center" href="#">
-            <i
-              className="fas fa-utensils me-2"
-              style={{
-                color: "linear-gradient(45deg, #b87333, #8c5425)",
-                fontSize: "1.5rem",
-              }}
-            ></i>
-            <span
-              className="font-bold"
-              style={{
-                background: "linear-gradient(45deg, #b87333, #8c5425)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                fontSize: "1.6rem",
-                letterSpacing: "0.5px",
-              }}
-            >
-              UR
-            </span>
-          </a>
+    <div 
+      className={`min-h-screen ${darkMode ? 'bg-gray-900' : 'bg-gray-100'}`}
+      dir={language === 'ar' ? 'rtl' : 'ltr'}
+    >
+      {/* Unified Navbar - No Search, Show Reviews */}
+      <Navbar
+        language={language}
+        setLanguage={setLanguage}
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+        showSearch={false}
+        showReviews={true}
+        onOpenReviews={() => setShowReviewsModal(true)}
+        t={t}
+      />
 
-          <div className="ms-auto flex items-center gap-2">
-
-
-            {/* Language Selector */}
-            <div className="relative">
-              <button
-                className="language-selector inline-flex items-center gap-2 py-1 px-3 text-sm"
-                style={{
-                  backgroundColor: darkMode
-                    ? "rgba(255, 255, 255, 0.1)"
-                    : "rgba(0, 0, 0, 0.05)",
-                  border: darkMode
-                    ? "1px solid rgba(255, 255, 255, 0.2)"
-                    : "1px solid rgba(0, 0, 0, 0.1)",
-                  color: "var(--text-color)",
-                  borderRadius: "20px",
-                  padding: "8px 16px",
-                  transition: "all 0.3s ease",
-                  boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
-                  height: "40px",
-                }}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setShowLanguageDropdown(!showLanguageDropdown);
-
-                }}
-              >
-                <span style={{ fontSize: "1.2rem" }}>
-                  {getCurrentLanguage()?.flag}
-                </span>
-                <span
-                  className="hidden md:inline"
-                  style={{ fontWeight: "500" }}
-                >
-                  {getCurrentLanguage()?.name}
-                </span>
-                <i
-                  className="fas fa-chevron-down ms-1"
-                  style={{ fontSize: "0.7rem" }}
-                ></i>
-              </button>
-
-              {showLanguageDropdown && (
-                <div
-                  className="language-dropdown absolute mt-2 shadow-lg rounded-3xl z-10 custom-dropdown"
-                  style={{
-                    minWidth: "220px",
-                    [language === "ar" ? "left" : "right"]: 0,
-                    backgroundColor: darkMode ? "#2a2a2a" : "white",
-                    border: darkMode ? "1px solid #444" : "1px solid #ddd",
-                    padding: "0.5rem",
-                    animation: "fadeSlideIn 0.3s ease",
-                    transformOrigin:
-                      language === "ar" ? "top left" : "top right",
-                  }}
-                >
-                  {languages.map((lang) => (
-                    <div
-                      key={lang.code}
-                      className={`dropdown-item-custom flex items-center gap-2 mb-1 ${
-                        language === lang.code ? "active" : ""
-                      }`}
-                      onClick={() => {
-                        setLanguage(lang.code);
-                        setShowLanguageDropdown(false);
-                      }}
-                      style={{
-                        padding: "10px 12px",
-                        borderRadius: "10px",
-                        cursor: "pointer",
-                        backgroundColor:
-                          language === lang.code
-                            ? darkMode
-                              ? "rgba(255, 126, 95, 0.2)"
-                              : "rgba(255, 107, 107, 0.1)"
-                            : "transparent",
-                      }}
-                    >
-                      <span style={{ fontSize: "1.2rem" }}>{lang.flag}</span>
-                      <span>{lang.name}</span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-
-            <div className="relative">
-              <Link
-                className="currency-selector inline-flex items-center gap-2 py-1 px-3 text-sm"
-                style={{
-                  backgroundColor: darkMode
-                    ? "rgba(255, 255, 255, 0.1)"
-                    : "rgba(0, 0, 0, 0.05)",
-                  border: darkMode
-                    ? "1px solid rgba(255, 255, 255, 0.2)"
-                    : "1px solid rgba(0, 0, 0, 0.1)",
-                  color: darkMode ? "#ffffff" : "#333333",
-                  borderRadius: "20px",
-                  padding: "8px 16px",
-                  transition: "all 0.3s ease",
-                  boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
-                  height: "40px",
-                }}
-                 href = "/menuepage"
-
-              >
-           {t("menu")}
-              </Link>
-
-
-            </div>
-
-            {/* View Reviews Button */}
-            <button
-              className="inline-flex items-center gap-2 py-1 px-3 text-sm"
-              onClick={loadReviews}
-              style={{
-                backgroundColor: darkMode
-                  ? "rgba(255, 255, 255, 0.1)"
-                  : "rgba(0, 0, 0, 0.05)",
-                border: darkMode
-                  ? "1px solid rgba(255, 255, 255, 0.2)"
-                  : "1px solid rgba(0, 0, 0, 0.1)",
-                color: darkMode ? "#ffffff" : "#333333",
-                borderRadius: "20px",
-                padding: "8px 16px",
-                transition: "all 0.3s ease",
-                boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
-                height: "40px",
-              }}
-            >
-              <i className="fas fa-list"></i>
-              <span className="hidden md:inline">
-                {language === 'ar' ? 'عرض التقييمات' : 'View Reviews'}
-              </span>
-            </button>
-
-            {/* Dark Mode Toggle */}
-            <button
-              className="inline-flex items-center justify-center rounded-full py-1 px-3"
-              onClick={toggleDarkMode}
-              style={{
-                width: "38px",
-                height: "38px",
-                backgroundColor: darkMode
-                  ? "rgba(255, 255, 255, 0.1)"
-                  : "rgba(0, 0, 0, 0.05)",
-              }}
-            >
-              {darkMode ? (
-                <i className="fas fa-sun" style={{ color: "#ff7e5f" }}></i>
-              ) : (
-                <i className="fas fa-moon"></i>
-              )}
-            </button>
+      {/* ========== HEADER ========== */}
+      <div className="bg-gradient-to-b from-[#B54A3A]/10 to-transparent pt-6 pb-4 px-4">
+        <div className="text-center">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-[#B54A3A] to-[#8B3A2E] shadow-lg mb-3">
+            <FaStar className="text-white" size={22} />
           </div>
+          <h1 className={`text-xl font-bold mb-1 ${darkMode ? 'text-white' : 'text-gray-800'}`}>
+            {language === 'ar' ? 'تقييم العملاء' : 'Customer Feedback'}
+          </h1>
+          <p className={`text-xs ${darkMode ? 'text-gray-400' : 'text-gray-500'}`}>
+            {language === 'ar' ? 'رأيك يهمنا!' : 'Your opinion matters!'}
+          </p>
         </div>
-      </nav>
-
-      {/* Header */}
-      <div className="review-header">
-        <div className="logo">
-          <svg viewBox="0 0 200 100" className="logo-svg">
-            <polygon points="20,80 50,20 80,80" fill="currentColor"/>
-            <polygon points="70,80 100,20 130,80" fill="currentColor"/>
-            <polygon points="120,80 150,20 180,80" fill="currentColor"/>
-          </svg>
-        </div>
-        <h1>{t('pageTitle')}</h1>
-        <p>{t('pageSubtitle')}</p>
       </div>
 
-      {/* Review Form */}
-      <form className="review-form" onSubmit={handleSubmit}>
-        {/* Question 1: Customer Service */}
-        <div className="question-block">
-          <h3>{t('customerService')}</h3>
-          <div className="rating-options">
-            {ratingOptions.map(option => (
-              <label key={option.value} className="rating-option">
-                <input
-                  type="radio"
-                  name="customerService"
-                  value={option.value}
-                  checked={formData.customerService === option.value}
-                  onChange={(e) => handleRatingChange('customerService', e.target.value)}
-                />
-                <span className="rating-label">{option.label}</span>
-              </label>
-            ))}
+      {/* ========== FORM ========== */}
+      <form className="px-3 pb-24" onSubmit={handleSubmit}>
+        
+        {/* Rating Questions */}
+        {[
+          { key: 'customerService', title: language === 'ar' ? 'خدمة العملاء' : 'Customer Service' },
+          { key: 'foodTaste', title: language === 'ar' ? 'طعم الطعام' : 'Food Taste' },
+          { key: 'cleanliness', title: language === 'ar' ? 'النظافة' : 'Cleanliness' },
+          { key: 'atmosphere', title: language === 'ar' ? 'الأجواء' : 'Atmosphere' }
+        ].map((question, idx) => (
+          <div 
+            key={question.key}
+            className={`mb-3 p-3 rounded-xl ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow-sm`}
+          >
+            <h3 className={`text-sm font-semibold mb-2 flex items-center gap-2 ${darkMode ? 'text-white' : 'text-gray-800'}`}>
+              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-gradient-to-br from-[#B54A3A] to-[#8B3A2E] text-white text-[10px] font-bold flex-shrink-0">
+                {idx + 1}
+              </span>
+              <span>{question.title}</span>
+            </h3>
+            
+            {/* 4 Column Grid for ratings */}
+            <div className="grid grid-cols-4 gap-1.5">
+              {ratingOptions.map(option => (
+                <label key={option.value} className="relative cursor-pointer">
+                  <input
+                    type="radio"
+                    name={question.key}
+                    value={option.value}
+                    checked={formData[question.key] === option.value}
+                    onChange={(e) => handleRatingChange(question.key, e.target.value)}
+                    className="sr-only"
+                  />
+                  <div className={`flex flex-col items-center py-2 px-1 rounded-lg border-2 transition-all ${
+                    formData[question.key] === option.value
+                      ? 'border-[#B54A3A] bg-[#B54A3A]/10'
+                      : darkMode 
+                        ? 'border-gray-700 bg-gray-700/50' 
+                        : 'border-gray-200 bg-gray-50'
+                  }`}>
+            
+                    <span className={`text-[9px] font-medium text-center leading-tight mt-0.5 ${
+                      formData[question.key] === option.value
+                        ? 'text-[#B54A3A]'
+                        : darkMode ? 'text-gray-400' : 'text-gray-500'
+                    }`}>
+                      {option.label}
+                    </span>
+                  </div>
+                  {formData[question.key] === option.value && (
+                    <div className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#B54A3A] flex items-center justify-center">
+                      <FaCheck className="text-white" size={6} />
+                    </div>
+                  )}
+                </label>
+              ))}
+            </div>
           </div>
-        </div>
+        ))}
 
-        {/* Question 2: Food Taste */}
-        <div className="question-block">
-          <h3>{t('foodTaste')}</h3>
-          <div className="rating-options">
-            {ratingOptions.map(option => (
-              <label key={option.value} className="rating-option">
-                <input
-                  type="radio"
-                  name="foodTaste"
-                  value={option.value}
-                  checked={formData.foodTaste === option.value}
-                  onChange={(e) => handleRatingChange('foodTaste', e.target.value)}
-                />
-                <span className="rating-label">{option.label}</span>
-              </label>
-            ))}
+        {/* Text Questions */}
+        {[
+          { key: 'newDishes', title: language === 'ar' ? 'اقتراحات أطباق جديدة؟' : 'New dish suggestions?', rows: 2 },
+          { key: 'suggestions', title: language === 'ar' ? 'أفكار للتحسين؟' : 'Improvement ideas?', rows: 2 },
+          { key: 'favoriteThings', title: language === 'ar' ? 'ماذا أعجبك؟' : 'What did you like?', rows: 2 }
+        ].map((question, idx) => (
+          <div 
+            key={question.key}
+            className={`mb-3 p-3 rounded-xl ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow-sm`}
+          >
+            <h3 className={`text-sm font-semibold mb-2 flex items-center gap-2 ${darkMode ? 'text-white' : 'text-gray-800'}`}>
+              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-gradient-to-br from-[#B54A3A] to-[#8B3A2E] text-white text-[10px] font-bold flex-shrink-0">
+                {idx + 5}
+              </span>
+              <span>{question.title}</span>
+            </h3>
+            <textarea
+              rows={question.rows}
+              value={formData[question.key]}
+              onChange={(e) => handleInputChange(question.key, e.target.value)}
+              placeholder={language === 'ar' ? 'اكتب هنا...' : 'Write here...'}
+              className={`w-full px-3 py-2 rounded-lg border transition-all resize-none text-sm ${
+                darkMode 
+                  ? 'bg-gray-700 border-gray-600 text-white placeholder-gray-500 focus:border-[#B54A3A]' 
+                  : 'bg-gray-50 border-gray-200 text-gray-800 placeholder-gray-400 focus:border-[#B54A3A]'
+              } focus:outline-none`}
+            />
           </div>
-        </div>
+        ))}
 
-        {/* Question 3: Cleanliness */}
-        <div className="question-block">
-          <h3>{t('cleanliness')}</h3>
-          <div className="rating-options">
-            {ratingOptions.map(option => (
-              <label key={option.value} className="rating-option">
-                <input
-                  type="radio"
-                  name="cleanliness"
-                  value={option.value}
-                  checked={formData.cleanliness === option.value}
-                  onChange={(e) => handleRatingChange('cleanliness', e.target.value)}
-                />
-                <span className="rating-label">{option.label}</span>
-              </label>
-            ))}
-          </div>
-        </div>
-
-        {/* Question 4: Atmosphere */}
-        <div className="question-block">
-          <h3>
-            {t('atmosphere')}
-            <span className="subtitle">{t('atmosphereDetails')}</span>
+        {/* Recommend Question */}
+        <div className={`mb-4 p-3 rounded-xl ${darkMode ? 'bg-gray-800' : 'bg-white'} shadow-sm`}>
+          <h3 className={`text-sm font-semibold mb-2 flex items-center gap-2 ${darkMode ? 'text-white' : 'text-gray-800'}`}>
+            <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-gradient-to-br from-[#B54A3A] to-[#8B3A2E] text-white text-[10px] font-bold">
+              8
+            </span>
+            <span>{language === 'ar' ? 'هل توصي بنا؟' : 'Would you recommend us?'}</span>
           </h3>
-          <div className="rating-options">
-            {ratingOptions.map(option => (
-              <label key={option.value} className="rating-option">
+          <div className="grid grid-cols-2 gap-2">
+            {[
+              { value: 'yes', label: language === 'ar' ? 'نعم' : 'Yes', icon: FaThumbsUp, color: 'emerald' },
+              { value: 'no', label: language === 'ar' ? 'لا' : 'No', icon: FaThumbsDown, color: 'red' }
+            ].map(option => (
+              <label key={option.value} className="cursor-pointer">
                 <input
                   type="radio"
-                  name="atmosphere"
+                  name="recommend"
                   value={option.value}
-                  checked={formData.atmosphere === option.value}
-                  onChange={(e) => handleRatingChange('atmosphere', e.target.value)}
+                  checked={formData.recommend === option.value}
+                  onChange={(e) => handleRatingChange('recommend', e.target.value)}
+                  className="sr-only"
                 />
-                <span className="rating-label">{option.label}</span>
+                <div className={`flex items-center justify-center gap-2 py-3 rounded-lg border-2 transition-all ${
+                  formData.recommend === option.value
+                    ? option.value === 'yes' 
+                      ? 'border-emerald-500 bg-emerald-500/10' 
+                      : 'border-red-500 bg-red-500/10'
+                    : darkMode 
+                      ? 'border-gray-700 bg-gray-700/50' 
+                      : 'border-gray-200 bg-gray-50'
+                }`}>
+                  <option.icon className={`${
+                    formData.recommend === option.value
+                      ? option.value === 'yes' ? 'text-emerald-500' : 'text-red-500'
+                      : darkMode ? 'text-gray-400' : 'text-gray-400'
+                  }`} size={16} />
+                  <span className={`font-semibold text-sm ${
+                    formData.recommend === option.value
+                      ? option.value === 'yes' ? 'text-emerald-500' : 'text-red-500'
+                      : darkMode ? 'text-gray-300' : 'text-gray-600'
+                  }`}>
+                    {option.label}
+                  </span>
+                </div>
               </label>
             ))}
-          </div>
-        </div>
-
-        {/* Question 5: New Dishes */}
-        <div className="question-block">
-          <h3>{t('newDishes')}</h3>
-          <textarea
-            className="text-input"
-            rows="3"
-            value={formData.newDishes}
-            onChange={(e) => handleInputChange('newDishes', e.target.value)}
-            placeholder={language === 'ar' ? 'اكتب اقتراحاتك هنا...' : 'Write your suggestions here...'}
-          />
-        </div>
-
-        {/* Question 6: Suggestions */}
-        <div className="question-block">
-          <h3>{t('suggestions')}</h3>
-          <textarea
-            className="text-input"
-            rows="4"
-            value={formData.suggestions}
-            onChange={(e) => handleInputChange('suggestions', e.target.value)}
-            placeholder={language === 'ar' ? 'شاركنا ملاحظاتك...' : 'Share your feedback...'}
-          />
-        </div>
-
-        {/* Question 7: Favorite Things */}
-        <div className="question-block">
-          <h3>{t('favoriteThings')}</h3>
-          <textarea
-            className="text-input"
-            rows="3"
-            value={formData.favoriteThings}
-            onChange={(e) => handleInputChange('favoriteThings', e.target.value)}
-            placeholder={language === 'ar' ? 'أخبرنا ما أعجبك...' : 'Tell us what you liked...'}
-          />
-        </div>
-
-        {/* Question 8: Recommend */}
-        <div className="question-block">
-          <h3>{t('recommend')}</h3>
-          <div className="yes-no-options">
-            <label className="yes-no-option">
-              <input
-                type="radio"
-                name="recommend"
-                value="yes"
-                checked={formData.recommend === 'yes'}
-                onChange={(e) => handleRatingChange('recommend', e.target.value)}
-              />
-              <span className="yes-no-label">{t('yes')}</span>
-            </label>
-            <label className="yes-no-option">
-              <input
-                type="radio"
-                name="recommend"
-                value="no"
-                checked={formData.recommend === 'no'}
-                onChange={(e) => handleRatingChange('recommend', e.target.value)}
-              />
-              <span className="yes-no-label">{t('no')}</span>
-            </label>
           </div>
         </div>
 
         {/* Submit Button */}
-        <button type="submit" className="submit-btn">
-          <span>{t('submit')}</span>
-          <i className="fas fa-paper-plane"></i>
+        <button
+          type="submit"
+          className="w-full py-3.5 bg-gradient-to-r from-[#B54A3A] to-[#8B3A2E] active:opacity-90 text-white font-bold text-base rounded-xl shadow-lg shadow-[#B54A3A]/30 flex items-center justify-center gap-2"
+        >
+          <span>{language === 'ar' ? 'إرسال' : 'Submit'}</span>
+          <FaPaperPlane size={14} />
         </button>
       </form>
 
-      {/* Success Modal */}
+      {/* ========== SUCCESS MODAL ========== */}
       {showSuccess && (
-        <div className="modal-overlay" onClick={() => setShowSuccess(false)}>
-          <div className="success-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="success-icon">
-              <i className="fas fa-check-circle"></i>
-            </div>
-            <h2>{t('thankYou')}</h2>
-            <p>{t('successMessage')}</p>
-            <button className="close-btn" onClick={() => setShowSuccess(false)}>
-              {t('close')}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Reviews Modal */}
-      {showReviewsModal && (
-        <div className="modal-overlay" onClick={() => setShowReviewsModal(false)}>
-          <div className="reviews-modal" onClick={(e) => e.stopPropagation()} dir={language === 'ar' ? 'rtl' : 'ltr'}>
-            <div className="reviews-modal-header">
-              <h2>
-                <i className="fas fa-star"></i>
-                {language === 'ar' ? 'جميع التقييمات' : 'All Reviews'}
+        <>
+          <div 
+            className="fixed inset-0 bg-black/60 z-50 animate-fadeIn"
+            onClick={() => setShowSuccess(false)}
+          />
+          <div className="fixed inset-x-4 top-1/2 -translate-y-1/2 z-50 animate-slideUp">
+            <div className="bg-white rounded-2xl overflow-hidden shadow-2xl text-center p-6 max-w-sm mx-auto">
+              <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg">
+                <FaCheck className="text-white" size={28} />
+              </div>
+              <h2 className="text-xl font-bold text-gray-800 mb-1">
+                {language === 'ar' ? 'شكراً لك!' : 'Thank You!'}
               </h2>
-              <button className="close-icon-btn" onClick={() => setShowReviewsModal(false)}>
-                <i className="fas fa-times"></i>
+              <p className="text-gray-500 text-sm mb-4">
+                {language === 'ar' ? 'تم إرسال تقييمك بنجاح' : 'Your feedback was submitted successfully'}
+              </p>
+              <button
+                onClick={() => setShowSuccess(false)}
+                className="w-full py-2.5 bg-gradient-to-r from-[#B54A3A] to-[#8B3A2E] text-white font-semibold rounded-xl"
+              >
+                {language === 'ar' ? 'إغلاق' : 'Close'}
               </button>
             </div>
-            
-            <div className="reviews-modal-content">
-              {allReviews.length === 0 ? (
-                <div className="no-reviews">
-                  <i className="fas fa-inbox"></i>
-                  <p>{language === 'ar' ? 'لا توجد تقييمات بعد' : 'No reviews yet'}</p>
+          </div>
+        </>
+      )}
+
+      {/* ========== REVIEWS MODAL ========== */}
+      {showReviewsModal && (
+        <>
+          <div 
+            className="fixed inset-0 bg-black/60 z-50 animate-fadeIn"
+            onClick={() => setShowReviewsModal(false)}
+          />
+          <div 
+            className="fixed inset-x-0 bottom-0 top-12 z-50 animate-slideUp"
+            dir={language === 'ar' ? 'rtl' : 'ltr'}
+          >
+            <div className="bg-white rounded-t-3xl h-full flex flex-col shadow-2xl">
+              {/* Modal Header */}
+              <div className="bg-gradient-to-r from-[#B54A3A] to-[#8B3A2E] px-4 py-3 flex items-center justify-between rounded-t-3xl flex-shrink-0">
+                <div className="flex items-center gap-2">
+                  <FaStar className="text-white" size={16} />
+                  <h2 className="text-white font-bold text-base">
+                    {language === 'ar' ? 'جميع التقييمات' : 'All Reviews'}
+                  </h2>
                 </div>
-              ) : (
-                <div className="reviews-list">
-                  {allReviews.map((review, index) => (
-                    <div key={index} className="review-card">
-                      <div className="review-card-header">
-                        <div className="review-number">
-                          {language === 'ar' ? `تقييم #${allReviews.length - index}` : `Review #${allReviews.length - index}`}
+                <button
+                  onClick={() => setShowReviewsModal(false)}
+                  className="w-8 h-8 rounded-full bg-white/20 active:bg-white/30 flex items-center justify-center"
+                >
+                  <FaTimes className="text-white" size={14} />
+                </button>
+              </div>
+
+              {/* Modal Content */}
+              <div className="flex-1 overflow-y-auto p-3">
+                {allReviews?.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center py-16 text-gray-400">
+                    <FaInbox size={40} className="mb-3" />
+                    <p className="text-sm">
+                      {language === 'ar' ? 'لا توجد تقييمات بعد' : 'No reviews yet'}
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {allReviews?.map((review, index) => (
+                      <div 
+                        key={index} 
+                        className="bg-gray-50 rounded-xl p-3 border border-gray-100"
+                      >
+                        {/* Review Header */}
+                        <div className="flex items-center justify-between mb-2 pb-2 border-b border-gray-200">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#B54A3A]/10 text-[#B54A3A] font-semibold text-xs">
+                            <FaStar size={10} />
+                            #{allReviews.length - index}
+                          </span>
+                          <span className="text-gray-400 text-[10px]">
+                            {formatDate(review.timestamp)}
+                          </span>
                         </div>
-                        <div className="review-date">{formatDate(review.timestamp)}</div>
+
+                        {/* Ratings Grid */}
+                        <div className="grid grid-cols-2 gap-1.5 mb-2">
+                          {[
+                            { key: 'customerService', label: language === 'ar' ? 'الخدمة' : 'Service' },
+                            { key: 'foodTaste', label: language === 'ar' ? 'الطعم' : 'Taste' },
+                            { key: 'cleanliness', label: language === 'ar' ? 'النظافة' : 'Clean' },
+                            { key: 'atmosphere', label: language === 'ar' ? 'الأجواء' : 'Ambiance' }
+                          ].map(item => (
+                            <div key={item.key} className="flex items-center justify-between bg-white rounded-lg p-1.5 px-2">
+                              <span className="text-gray-500 text-[10px]">{item.label}</span>
+                              <span className={`text-[9px] font-semibold px-1.5 py-0.5 rounded-full text-white ${getRatingColor(review[item.key])}`}>
+                                {getRatingLabel(review[item.key])}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Text Feedback */}
+                        {(review.newDishes || review.suggestions || review.favoriteThings) && (
+                          <div className="space-y-1.5">
+                            {review.favoriteThings && (
+                              <p className="text-xs text-gray-600 bg-white rounded-lg p-2">
+                                <span className="font-medium text-gray-700">👍 </span>
+                                {review.favoriteThings}
+                              </p>
+                            )}
+                            {review.suggestions && (
+                              <p className="text-xs text-gray-600 bg-white rounded-lg p-2">
+                                <span className="font-medium text-gray-700">💡 </span>
+                                {review.suggestions}
+                              </p>
+                            )}
+                          </div>
+                        )}
+
+                        {/* Recommend Badge */}
+                        {review.recommend !== undefined && review.recommend !== '' && (
+                          <div className="flex items-center gap-1.5 mt-2 pt-2 border-t border-gray-200">
+                            <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold ${
+                              review.recommend === true || review.recommend === 'yes'
+                                ? 'bg-emerald-100 text-emerald-600'
+                                : 'bg-red-100 text-red-600'
+                            }`}>
+                              {review.recommend === true || review.recommend === 'yes' ? (
+                                <><FaThumbsUp size={8} /> {language === 'ar' ? 'يوصي' : 'Recommends'}</>
+                              ) : (
+                                <><FaThumbsDown size={8} /> {language === 'ar' ? 'لا يوصي' : 'Not recommended'}</>
+                              )}
+                            </span>
+                          </div>
+                        )}
                       </div>
-                      
-                      <div className="review-ratings">
-                        <div className="rating-row">
-                          <span className="rating-label-text">
-                            {language === 'ar' ? 'خدمة العملاء:' : 'Customer Service:'}
-                          </span>
-                          <span className="rating-value">{getRatingLabel(review.customerService)}</span>
-                        </div>
-                        <div className="rating-row">
-                          <span className="rating-label-text">
-                            {language === 'ar' ? 'طعم الطعام:' : 'Food Taste:'}
-                          </span>
-                          <span className="rating-value">{getRatingLabel(review.foodTaste)}</span>
-                        </div>
-                        <div className="rating-row">
-                          <span className="rating-label-text">
-                            {language === 'ar' ? 'النظافة:' : 'Cleanliness:'}
-                          </span>
-                          <span className="rating-value">{getRatingLabel(review.cleanliness)}</span>
-                        </div>
-                        <div className="rating-row">
-                          <span className="rating-label-text">
-                            {language === 'ar' ? 'الأجواء:' : 'Atmosphere:'}
-                          </span>
-                          <span className="rating-value">{getRatingLabel(review.atmosphere)}</span>
-                        </div>
-                      </div>
-
-                      {review.newDishes && (
-                        <div className="review-text-field">
-                          <strong>{language === 'ar' ? 'أطباق جديدة مقترحة:' : 'New Dishes Suggestions:'}</strong>
-                          <p>{review.newDishes}</p>
-                        </div>
-                      )}
-
-                      {review.suggestions && (
-                        <div className="review-text-field">
-                          <strong>{language === 'ar' ? 'اقتراحات للتحسين:' : 'Improvement Suggestions:'}</strong>
-                          <p>{review.suggestions}</p>
-                        </div>
-                      )}
-
-                      {review.favoriteThings && (
-                        <div className="review-text-field">
-                          <strong>{language === 'ar' ? 'الأشياء المفضلة:' : 'Favorite Things:'}</strong>
-                          <p>{review.favoriteThings}</p>
-                        </div>
-                      )}
-
-                      {review.recommend && (
-                        <div className="review-recommend">
-                          <span className="recommend-label">
-                            {language === 'ar' ? 'يوصي بالمطعم:' : 'Recommends:'}
-                          </span>
-                          <span className={`recommend-badge ${review.recommend}`}>
-                            {review.recommend === true 
-                              ? (language === 'ar' ? 'نعم ✓' : 'Yes ✓')
-                              : (language === 'ar' ? 'لا ✗' : 'No ✗')
-                            }
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        </>
       )}
- 
+
+      {/* ========== STYLES ========== */}
+      <style jsx global>{`
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+          from {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        .animate-fadeIn {
+          animation: fadeIn 0.2s ease-out forwards;
+        }
+        
+        .animate-slideUp {
+          animation: slideUp 0.25s ease-out forwards;
+        }
+      `}</style>
     </div>
   );
 }

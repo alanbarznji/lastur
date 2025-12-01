@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
-
+import Image from 'next/image';
+import logo from'./assets/Logo.png'
 export default function WelcomePage() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
@@ -36,27 +37,19 @@ export default function WelcomePage() {
       <div className="fixed inset-0 flex items-center justify-center z-[9999] bg-gradient-to-br from-[#2d2522] via-[#3d3128] to-[#2d2522] animate-fadeIn">
         <div className="text-center px-4">
           <div className="mb-12 animate-scaleIn">
-            <i className="fas fa-utensils text-5xl text-[#d4a76a] mb-4 block animate-bounce"></i>
-            <h1
-              className="text-5xl font-black m-0 tracking-wider"
-              style={{
-                background: 'linear-gradient(45deg, #d4a76a, #b87333)',
-                WebkitBackgroundClip: 'text',
-                backgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              UR
-            </h1>
+         
+        
+            <Image src={logo} alt="UR Logo" width={150} height={150} className="mx-auto mb-4" />
+         
           </div>
 
           <div className="my-8">
             <div
-              className="w-[50px] h-[50px] mx-auto rounded-full border-4 border-[rgba(212,167,106,0.2)] border-t-[#d4a76a] animate-spin"
+              className="w-[50px] h-[50px] mx-auto rounded-full border-4 border-[rgba(212,167,106,0.2)] border-t-[#B54A3A] animate-spin"
             ></div>
           </div>
 
-          <p className="text-[#d4a76a] text-base font-medium animate-pulse">Preparing your experience...</p>
+          <p className="text-[#B54A3A] text-base font-medium animate-pulse">Preparing your experience...</p>
         </div>
 
         <style jsx>{`
@@ -140,7 +133,7 @@ export default function WelcomePage() {
   return (
     <div className={`relative w-full h-full overflow-hidden transition-opacity duration-800 ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}>
       {/* Background */}
-      <div className="fixed inset-0 z-1 bg-gradient-to-br from-[#2d2522] via-[#3d3128] to-[#2d2522]">
+      <div className="fixed inset-0 z-1 bg-gradient-to-br  ">
         <div
           className="absolute inset-0 animate-drift"
           style={{
@@ -158,11 +151,11 @@ export default function WelcomePage() {
         {/* Header */}
         <div className="text-center mb-8 w-full animate-slideDown">
           <div className="animate-rotateIn">
-            <i className="fas fa-utensils text-6xl text-[#d4a76a] mb-4 block"></i>
+            <i className="fas fa-utensils text-6xl text-[#B54A3A] mb-4 block"></i>
             <h1
               className="text-5xl font-black m-0 mb-2 tracking-tight"
               style={{
-                background: 'linear-gradient(45deg, #d4a76a, #b87333)',
+                background: 'linear-gradient(45deg, #B54A3A, #b87333)',
                 WebkitBackgroundClip: 'text',
                 backgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
@@ -170,7 +163,7 @@ export default function WelcomePage() {
             >
               Welcome to UR
             </h1>
-            <p className="text-lg text-[#d4a76a] m-0 opacity-90">Your culinary journey begins here</p>
+            <p className="text-lg text-[#B54A3A] m-0 opacity-90">Your culinary journey begins here</p>
           </div>
         </div>
 
@@ -184,12 +177,12 @@ export default function WelcomePage() {
             {/* Delivery Option */}
             <div
               className={`relative bg-[rgba(255,255,255,0.05)] backdrop-blur-md border-2 border-[rgba(255,255,255,0.1)] rounded-3xl p-8 text-center cursor-pointer transition-all duration-400 cubic-bezier-jump overflow-hidden touch-none ${
-                selectedOption === 'delivery' ? 'bg-[rgba(212,167,106,0.15)] border-[#d4a76a] scale-105 shadow-lg shadow-[rgba(212,167,106,0.3)]' : 'hover:opacity-90'
+                selectedOption === 'delivery' ? 'bg-[rgba(212,167,106,0.15)] border-[#B54A3A] scale-105 shadow-lg shadow-[rgba(212,167,106,0.3)]' : 'hover:opacity-90'
               }`}
               onClick={() => handleSelection('menuepage')}
               style={{
                 background: selectedOption === 'delivery' ? 'rgba(212, 167, 106, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                borderColor: selectedOption === 'delivery' ? '#d4a76a' : 'rgba(255, 255, 255, 0.1)',
+                borderColor: selectedOption === 'delivery' ? '#B54A3A' : 'rgba(255, 255, 255, 0.1)',
                 boxShadow: selectedOption === 'delivery' ? '0 10px 40px rgba(212, 167, 106, 0.3)' : 'none',
               }}
             >
@@ -212,19 +205,19 @@ export default function WelcomePage() {
                 </p>
                 <div className="flex flex-col gap-3 text-left px-5 py-5 bg-[rgba(0,0,0,0.2)] rounded-2xl">
                   <span className="flex items-center gap-3 text-[rgba(255,255,255,0.9)] text-sm">
-                    <i className="fas fa-check text-[#d4a76a] text-sm flex-shrink-0"></i> Fast delivery
+                    <i className="fas fa-check text-[#B54A3A] text-sm flex-shrink-0"></i> Fast delivery
                   </span>
                   <span className="flex items-center gap-3 text-[rgba(255,255,255,0.9)] text-sm">
-                    <i className="fas fa-check text-[#d4a76a] text-sm flex-shrink-0"></i> Track your order
+                    <i className="fas fa-check text-[#B54A3A] text-sm flex-shrink-0"></i> Track your order
                   </span>
                   <span className="flex items-center gap-3 text-[rgba(255,255,255,0.9)] text-sm">
-                    <i className="fas fa-check text-[#d4a76a] text-sm flex-shrink-0"></i> Safe & secure
+                    <i className="fas fa-check text-[#B54A3A] text-sm flex-shrink-0"></i> Safe & secure
                   </span>
                 </div>
               </div>
               {selectedOption === 'delivery' && (
                 <div
-                  className="absolute top-4 right-4 w-10 h-10 bg-[#d4a76a] rounded-full flex items-center justify-center animate-checkIn"
+                  className="absolute top-4 right-4 w-10 h-10 bg-[#B54A3A] rounded-full flex items-center justify-center animate-checkIn"
                   style={{
                     animation: 'checkIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
                   }}
@@ -237,12 +230,12 @@ export default function WelcomePage() {
             {/* Dine In Option */}
             <div
               className={`relative bg-[rgba(255,255,255,0.05)] backdrop-blur-md border-2 border-[rgba(255,255,255,0.1)] rounded-3xl p-8 text-center cursor-pointer transition-all duration-400 cubic-bezier-jump overflow-hidden touch-none ${
-                selectedOption === 'dine-in' ? 'bg-[rgba(212,167,106,0.15)] border-[#d4a76a] scale-105 shadow-lg shadow-[rgba(212,167,106,0.3)]' : 'hover:opacity-90'
+                selectedOption === 'dine-in' ? 'bg-[rgba(212,167,106,0.15)] border-[#B54A3A] scale-105 shadow-lg shadow-[rgba(212,167,106,0.3)]' : 'hover:opacity-90'
               }`}
               onClick={() => handleSelection('admindashboard')}
               style={{
                 background: selectedOption === 'dine-in' ? 'rgba(212, 167, 106, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                borderColor: selectedOption === 'dine-in' ? '#d4a76a' : 'rgba(255, 255, 255, 0.1)',
+                borderColor: selectedOption === 'dine-in' ? '#B54A3A' : 'rgba(255, 255, 255, 0.1)',
                 boxShadow: selectedOption === 'dine-in' ? '0 10px 40px rgba(212, 167, 106, 0.3)' : 'none',
               }}
             >
@@ -265,19 +258,19 @@ export default function WelcomePage() {
                 </p>
                 <div className="flex flex-col gap-3 text-left px-5 py-5 bg-[rgba(0,0,0,0.2)] rounded-2xl">
                   <span className="flex items-center gap-3 text-[rgba(255,255,255,0.9)] text-sm">
-                    <i className="fas fa-check text-[#d4a76a] text-sm flex-shrink-0"></i> Fresh & hot
+                    <i className="fas fa-check text-[#B54A3A] text-sm flex-shrink-0"></i> Fresh & hot
                   </span>
                   <span className="flex items-center gap-3 text-[rgba(255,255,255,0.9)] text-sm">
-                    <i className="fas fa-check text-[#d4a76a] text-sm flex-shrink-0"></i> Table service
+                    <i className="fas fa-check text-[#B54A3A] text-sm flex-shrink-0"></i> Table service
                   </span>
                   <span className="flex items-center gap-3 text-[rgba(255,255,255,0.9)] text-sm">
-                    <i className="fas fa-check text-[#d4a76a] text-sm flex-shrink-0"></i> Cozy ambiance
+                    <i className="fas fa-check text-[#B54A3A] text-sm flex-shrink-0"></i> Cozy ambiance
                   </span>
                 </div>
               </div>
               {selectedOption === 'dine-in' && (
                 <div
-                  className="absolute top-4 right-4 w-10 h-10 bg-[#d4a76a] rounded-full flex items-center justify-center animate-checkIn"
+                  className="absolute top-4 right-4 w-10 h-10 bg-[#B54A3A] rounded-full flex items-center justify-center animate-checkIn"
                   style={{
                     animation: 'checkIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
                   }}

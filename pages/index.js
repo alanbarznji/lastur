@@ -1,5 +1,5 @@
-import AdminDashboard from "./AdminDashboard";
-import LoginPage from "./MenuePage";
+import AdminDashboard from "./admindashboard";
+import LoginPage from "./menuepage";
 import { useRouter } from "next/router";
 import WelcomePage from "./welcome";
 import { Provider } from "react-redux";

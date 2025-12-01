@@ -4,6 +4,7 @@ import { DeleteCategoryAction, GetCategoryAction, InsertCategoryAction, PutCateg
 import { DeleteProductAction, GetProductAction, InsertProductAction, PutProductAction } from '@/Redux/Action/ProductAction';
 import { DeleteReviewAction, GetReviewAction } from '@/Redux/Action/ReviewAction';
 import { useTranslation } from '@/src/data/useTranslation';
+import Image from 'next/image';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -25,14 +26,15 @@ const [newItem, setNewItem] = useState({
   category: 1, 
   image: '',
   bestseller: false,
-  RestorantOption:false
-  
+  RestorantOption:false,
+  Priaroty:0
 });
 const [newCategory, setNewCategory] = useState({
   value: '',
   label: '',
   label_ar: '', // ✅ NEW
-  icon: 'fa-utensils'
+  icon: '',
+  Priaroty:0
 });
 useEffect(() => {
 async ()=>await handletoken()
@@ -67,12 +69,31 @@ const handleImageUpload = (e) => {
     });
   }
 };
+
   const iconOptions = [
-    'fa-utensils', 'fa-hamburger', 'fa-pizza-slice', 'fa-bread-slice',
-    'fa-leaf', 'fa-ice-cream', 'fa-glass-martini', 'fa-french-fries',
-    'fa-coffee', 'fa-drumstick-bite', 'fa-fish', 'fa-cheese',
-    'fa-hotdog', 'fa-stroopwafel', 'fa-cookie', 'fa-apple-alt',
-    'fa-carrot', 'fa-pepper-hot', 'fa-bacon', 'fa-egg'
+   "bibimbap",
+  "coffee-cup",
+  "energy-drink",
+  "grill",
+  "meal",
+  "pastry",
+  "salad",
+  "seafood",
+  "tea",
+  "burger",
+  "crepe",
+  "fish",
+  "lemonade",
+  "mojito",
+  "pizza",
+  "sandwich",
+  "smoothie",
+  "waffle",
+"baker",
+"soup",
+"snack",
+"food",
+"olives"
   ];
 const dispatch=useDispatch()
   useEffect(() => {
@@ -130,7 +151,7 @@ const handleAddItem = async () => {
   formdata.append("categoryId", newItem.category);
   formdata.append("image", newItem.imageFile);
   formdata.append("bestseller", newItem.bestseller);
-  formData.append("RestorantOption", newItem.RestorantOption);
+  formdata.append("RestorantOption", newItem.RestorantOption);
 
   await dispatch(InsertProductAction(formdata));
   
@@ -210,11 +231,12 @@ const handleAddCategory = async () => {
     InsertCategoryAction(
     newCategory.value, 
     newCategory.icon,
-    newCategory.label_ar || '' // ✅ NEW
+    newCategory.label_ar || '', // ✅ NEW
+    newCategory.Priaroty
   )
 );
 
-  setNewCategory({ value: '', label: '', label_ar: '', icon: 'fa-utensils' });
+  setNewCategory({ value: '', label: '', label_ar: '', icon: '',Priaroty:0 });
   setShowAddCategoryModal(false);
   alert('Category added successfully!');
 };
@@ -223,7 +245,8 @@ const handleAddCategory = async () => {
    await dispatch(PutCategoryAction(editingCategory.id,{
     namear:newCategory.label_ar,
     name:newCategory.value,
-    icon:newCategory.icon
+    icon:newCategory.icon,
+    Priaroty:newCategory.Priaroty
    }))
     // setNewCategory({ value: '', label: '', icon: 'fa-utensils' });
     setEditingCategory(null);
@@ -512,7 +535,7 @@ const allReviews=useSelector(state=>state.Review.Review)
               <h2>Categories ({categories.length})</h2>
               <button className="btn-add-item" onClick={() => {
                 setEditingCategory(null);
-                setNewCategory({ value: '', label: '', icon: 'fa-utensils' });
+                setNewCategory({ value: '', label: '', icon: '',Priaroty:0 });
                 setShowAddCategoryModal(true);
               }}>
                 <i className="fas fa-plus"></i>
@@ -526,7 +549,10 @@ const allReviews=useSelector(state=>state.Review.Review)
                 return (
                   <div key={category.value} className="category-card">
                     <div className="category-icon-large">
-                      <i className={`fas ${category.icon}`}></i>
+                     <Image 
+                     width={50}
+                     height={50}
+                     src={`https://urcompany.cloud/uploads/Icons/${category.icon}.png`}/>
                     </div>
                     <div className="category-info">
                       <h3>{category.name}</h3>
@@ -541,7 +567,9 @@ const allReviews=useSelector(state=>state.Review.Review)
                           label:category.name,
                           label_ar:category.namear,
                           icon:category.icon,
-                          value:category.name
+                          value:category.name,
+                          Priaroty:category.Priaroty
+                          
                         });
                         setShowAddCategoryModal(true);
                       }}>
@@ -844,6 +872,16 @@ const allReviews=useSelector(state=>state.Review.Review)
             />
           </div>
         </div>
+          <div className="form-group">
+            <label>Praiority</label>
+            <input
+              type="number"
+              placeholder="مثال: المقبلات"
+              value={newCategory.Priaroty}
+              onChange={(e) => setNewCategory({...newCategory, Priaroty: e.target.value})}
+              dir="rtl"
+            />
+          </div>
 
         <div className="form-group">
           <label>Select Icon *</label>
@@ -855,7 +893,12 @@ const allReviews=useSelector(state=>state.Review.Review)
                 className={`icon-option ${newCategory.icon === icon ? 'selected' : ''}`}
                 onClick={() => setNewCategory({...newCategory, icon})}
               >
-                <i className={`fas ${icon}`}></i>
+               <Image 
+               width={150}
+               height={150}
+
+               src={`https://urcompany.cloud/uploads/Icons/${icon}.png`}
+               />
               </button>
             ))}
           </div>
